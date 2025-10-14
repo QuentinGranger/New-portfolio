@@ -80,8 +80,7 @@ const Home = () => {
                 onCanPlay={() => console.log('Vidéo: Prête à jouer')}
                 onError={(e) => console.error('Erreur vidéo:', e)}
             >
-                <source src="/img/Fond synthwave néon, 29 août 2025.webm" type="video/webm" />
-                <source src="/img/Fond synthwave néon, 29 août 2025.mov" type="video/quicktime" />
+                <source src="/img/synthwave-background.webm" type="video/webm" />
                 Votre navigateur ne supporte pas la vidéo HTML5.
             </video>
             
