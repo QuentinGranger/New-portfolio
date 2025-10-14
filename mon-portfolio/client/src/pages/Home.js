@@ -7,6 +7,19 @@ const Home = () => {
     const [showPressStart, setShowPressStart] = useState(true);
     const [credits, setCredits] = useState(0);
     const [konamiSequence, setKonamiSequence] = useState([]);
+    const [isMobile, setIsMobile] = useState(false);
+    
+    // Détection mobile
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
     
     const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
 
@@ -63,20 +76,36 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* Background vidéo */}
-            <video 
-                className="background-video"
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                onLoadStart={() => console.log('Vidéo: Début du chargement')}
-                onCanPlay={() => console.log('Vidéo: Prête à jouer')}
-                onError={(e) => console.error('Erreur vidéo:', e)}
-            >
-                <source src="/img/synthwave-background.webm" type="video/webm" />
-                Votre navigateur ne supporte pas la vidéo HTML5.
-            </video>
+            {/* Background vidéo ou gradient selon device */}
+            {!isMobile ? (
+                <video 
+                    className="background-video"
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline
+                    onLoadStart={() => console.log('Vidéo: Début du chargement')}
+                    onCanPlay={() => console.log('Vidéo: Prête à jouer')}
+                    onError={(e) => {
+                        console.error('Erreur vidéo:', e);
+                        e.target.style.display = 'none';
+                    }}
+                >
+                    <source src="/img/synthwave-background.mp4" type="video/mp4" />
+                    <source src="/img/synthwave-background.webm" type="video/webm" />
+                </video>
+            ) : (
+                // Background statique pour mobile
+                <div className="mobile-background" style={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    background: 'linear-gradient(45deg, #1a0033 0%, #330066 50%, #1a0033 100%)',
+                    zIndex: -2
+                }}></div>
+            )}
             
             {/* Overlay pour assombrir légèrement la vidéo */}
             <div className="video-overlay"></div>
