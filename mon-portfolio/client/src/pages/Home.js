@@ -76,46 +76,48 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* Background vidéo MP4 compatible mobile */}
+            {/* Background vidéo synthwave */}
             <video 
-                className="background-video"
                 autoPlay 
                 loop 
                 muted 
                 playsInline
+                preload="auto"
                 style={{
                     position: 'fixed',
                     top: 0,
                     left: 0,
-                    width: '100%',
-                    height: '100%',
+                    width: '100vw',
+                    height: '100vh',
                     objectFit: 'cover',
-                    zIndex: -2
+                    zIndex: -10,
+                    opacity: 1
                 }}
                 onLoadStart={() => {
-                    console.log('Vidéo: Début du chargement');
+                    console.log('🎬 Vidéo: Début du chargement');
                 }}
                 onCanPlay={() => {
-                    console.log('Vidéo: Prête à jouer');
+                    console.log('🎬 Vidéo: Prête à jouer');
                 }}
                 onLoadedData={() => {
-                    console.log('Vidéo: Données chargées');
+                    console.log('🎬 Vidéo: Données chargées');
                 }}
                 onPlay={() => {
-                    console.log('Vidéo: Lecture démarrée');
+                    console.log('🎬 Vidéo: Lecture démarrée');
                 }}
                 onError={(e) => {
-                    console.error('Erreur vidéo:', e);
-                    console.error('Erreur détaillée:', e.target.error);
+                    console.error('❌ Erreur vidéo:', e);
+                    console.error('❌ Erreur détaillée:', e.target.error);
+                    console.error('❌ Source actuelle:', e.target.currentSrc);
+                }}
+                onLoadedMetadata={() => {
+                    console.log('🎬 Métadonnées chargées');
                 }}
             >
                 <source src="/img/synthwave-background.mp4" type="video/mp4" />
                 <source src="/img/synthwave-background.webm" type="video/webm" />
                 Votre navigateur ne supporte pas la vidéo HTML5.
             </video>
-            
-            {/* Overlay pour assombrir légèrement la vidéo */}
-            <div className="video-overlay"></div>
             
             {/* Effet CRT et particules */}
             <div className="crt-overlay"></div>
