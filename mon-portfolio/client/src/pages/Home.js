@@ -76,7 +76,7 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* Background vidéo synthwave */}
+            {/* SEULEMENT LA VIDÉO SYNTHWAVE - RIEN D'AUTRE */}
             <video 
                 autoPlay 
                 loop 
@@ -90,7 +90,7 @@ const Home = () => {
                     width: '100vw',
                     height: '100vh',
                     objectFit: 'cover',
-                    zIndex: -10,
+                    zIndex: -1,
                     opacity: 1
                 }}
                 onLoadStart={() => {
@@ -119,10 +119,12 @@ const Home = () => {
                     console.log('🎬 Vidéo forcée visible');
                 }}
             >
+                {/* SEULEMENT LE MP4 - PAS DE FALLBACK */}
                 <source src="/img/synthwave-background.mp4" type="video/mp4" />
-                <source src="/img/synthwave-background.webm" type="video/webm" />
-                Votre navigateur ne supporte pas la vidéo HTML5.
             </video>
+            
+            {/* Overlay sombre pour améliorer le contraste texte/vidéo */}
+            <div className="video-overlay"></div>
             
             {/* Effet CRT et particules */}
             <div className="crt-overlay"></div>

@@ -16,17 +16,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* Background général temporairement désactivé pour debug vidéo */
-  /* background: linear-gradient(
-    135deg,
-    #0a0a0a 0%,
-    #1a1a1a 25%,
-    #2d1b3d 50%,
-    #4a2c5a 75%,
-    #3d2a4f 100%
-  );
-  background-attachment: fixed; */
-  background: #000; /* Noir simple pour debug */
+  /* PAS DE BACKGROUND - SEULEMENT LA VIDÉO SYNTHWAVE */
+  background: none;
   min-height: 100vh;
 }
 
