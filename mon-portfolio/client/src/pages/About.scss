@@ -1,0 +1,1052 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+// Conteneur principal
+.about-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    font-family: 'Press Start 2P', monospace;
+    background: #000;
+    color: #fff;
+    
+    // Scrollbar custom
+    &::-webkit-scrollbar {
+        width: 8px;
+        
+        @media (max-width: 768px) {
+            width: 4px;
+        }
+    }
+    
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ff0040, #00ffff);
+        border-radius: 4px;
+    }
+    
+    @media (max-width: 768px) {
+        overflow-x: hidden;
+    }
+}
+
+// Background style Tekken
+.fighter-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, 
+            rgba(255, 0, 64, 0.1) 0%,
+            rgba(0, 0, 0, 0.8) 40%,
+            rgba(0, 0, 0, 1) 100%
+        ),
+        linear-gradient(45deg, 
+            rgba(0, 255, 255, 0.05) 0%,
+            transparent 50%,
+            rgba(255, 0, 64, 0.05) 100%
+        );
+    z-index: -3;
+}
+
+// Grille 3D de fond
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(255, 0, 64, 0.05) 2px, transparent 2px);
+    background-size: 60px 60px, 60px 60px, 120px 120px;
+    animation: grid-drift 30s linear infinite;
+    z-index: -2;
+}
+
+@keyframes grid-drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(60px, 60px) rotate(1deg); }
+}
+
+// Scanlines CRT
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 255, 0.02) 2px,
+        rgba(0, 255, 255, 0.02) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanline-flicker 0.1s linear infinite;
+}
+
+@keyframes scanline-flicker {
+    0%, 98% { opacity: 1; }
+    99%, 100% { opacity: 0.95; }
+}
+
+// Particules flottantes
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        
+        &.particle-0 {
+            background: #ff0040;
+            top: 20%;
+            left: 10%;
+            animation: float-1 8s ease-in-out infinite;
+        }
+        
+        &.particle-1 {
+            background: #00ffff;
+            top: 60%;
+            left: 80%;
+            animation: float-2 10s ease-in-out infinite;
+        }
+        
+        &.particle-2 {
+            background: #fff;
+            top: 80%;
+            left: 20%;
+            animation: float-3 12s ease-in-out infinite;
+        }
+        
+        &.particle-3 {
+            background: #ff0040;
+            top: 30%;
+            left: 70%;
+            animation: float-4 9s ease-in-out infinite;
+        }
+    }
+}
+
+@keyframes float-1 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+    50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+}
+
+@keyframes float-2 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+    50% { transform: translateY(15px) translateX(-15px); opacity: 0.8; }
+}
+
+@keyframes float-3 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+    50% { transform: translateY(-10px) translateX(-20px); opacity: 0.9; }
+}
+
+@keyframes float-4 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.6; }
+    50% { transform: translateY(25px) translateX(5px); opacity: 0.7; }
+}
+
+// Header style Tekken
+.fighter-header {
+    text-align: center;
+    padding: 10rem 0 1rem 0;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+    margin-bottom: 2rem;
+    
+    .fighter-title {
+        font-size: 2rem;
+        color: #fff;
+        text-shadow: 
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(0, 255, 255, 0.6),
+            0 0 30px rgba(0, 255, 255, 0.4);
+        margin-bottom: 0.5rem;
+        animation: title-glow 3s ease-in-out infinite alternate;
+        
+        @media (max-width: 768px) {
+            font-size: 1.2rem;
+        }
+    }
+    
+    
+    .fighter-class {
+        font-size: 0.6rem;
+        color: #00ffff;
+        text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+        
+        @media (max-width: 768px) {
+            font-size: 0.5rem;
+        }
+    }
+}
+
+@keyframes title-glow {
+    0% {
+        text-shadow: 
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(0, 255, 255, 0.6),
+            0 0 30px rgba(0, 255, 255, 0.4);
+    }
+    100% {
+        text-shadow: 
+            0 0 15px rgba(255, 255, 255, 1),
+            0 0 25px rgba(0, 255, 255, 0.8),
+            0 0 35px rgba(0, 255, 255, 0.6);
+    }
+}
+
+// Contenu principal
+.fighter-content {
+    padding: 0 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    
+    @media (max-width: 1024px) {
+        padding: 0 1rem;
+    }
+}
+
+// Section portrait et informations de base
+.fighter-profile-section {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 15px;
+    
+    @media (max-width: 1200px) {
+        grid-template-columns: 250px 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border-radius: 10px;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+        gap: 1rem;
+    }
+}
+
+// Portrait style carte de personnage
+.fighter-portrait {
+    .portrait-frame {
+        position: relative;
+        width: 250px;
+        height: 300px;
+        border: 3px solid #00ffff;
+        border-radius: 10px;
+        background: linear-gradient(135deg, 
+            rgba(0, 255, 255, 0.1) 0%,
+            rgba(255, 0, 64, 0.1) 100%
+        );
+        box-shadow: 
+            0 0 20px rgba(0, 255, 255, 0.5),
+            inset 0 0 20px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        margin: 0 auto 1rem auto;
+        
+        @media (max-width: 1200px) {
+            width: 200px;
+            height: 240px;
+        }
+        
+        @media (max-width: 1024px) {
+            width: 180px;
+            height: 220px;
+            margin: 0 auto 1rem auto;
+        }
+        
+        @media (max-width: 768px) {
+            width: 160px;
+            height: 200px;
+        }
+        
+        @media (max-width: 480px) {
+            width: 140px;
+            height: 180px;
+        }
+        
+        .portrait-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .portrait-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, 
+                rgba(0, 0, 0, 0.8) 0%,
+                rgba(20, 20, 20, 0.9) 100%
+            );
+            
+            .portrait-icon {
+                font-size: 4rem;
+                opacity: 0.3;
+                
+                @media (max-width: 1024px) {
+                    font-size: 3rem;
+                }
+            }
+        }
+        
+        .portrait-effects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 255, 255, 0.05) 10px,
+                rgba(0, 255, 255, 0.05) 20px
+            );
+            animation: portrait-scan 4s linear infinite;
+        }
+    }
+    
+    .fighter-motto {
+        text-align: center;
+        font-size: 0.5rem;
+        color: #fff;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        line-height: 1.4;
+        
+        @media (max-width: 1024px) {
+            font-size: 0.45rem;
+        }
+    }
+}
+
+// Informations de base à côté du portrait
+.fighter-basic-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    .basic-description {
+        margin-bottom: 2rem;
+        
+        h3 {
+            color: #ff0040;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 8px rgba(255, 0, 64, 0.6);
+            
+            @media (max-width: 768px) {
+                font-size: 0.6rem;
+            }
+        }
+        
+        p {
+            font-size: 0.6rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #ccc;
+            
+            @media (max-width: 768px) {
+                font-size: 0.5rem;
+            }
+        }
+    }
+    
+    .basic-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        
+        @media (max-width: 1024px) {
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+        
+        @media (max-width: 480px) {
+            gap: 0.6rem;
+        }
+        
+        .stat-item {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            
+            @media (max-width: 768px) {
+                padding: 0.8rem;
+            }
+            
+            @media (max-width: 480px) {
+                padding: 0.6rem;
+            }
+            
+            .stat-label {
+                font-size: 0.4rem;
+                color: #00ffff;
+                display: block;
+                margin-bottom: 0.5rem;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.35rem;
+                }
+                
+                @media (max-width: 480px) {
+                    font-size: 0.3rem;
+                    margin-bottom: 0.3rem;
+                }
+            }
+            
+            .stat-value {
+                font-size: 0.5rem;
+                color: #fff;
+                line-height: 1.3;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+                
+                @media (max-width: 480px) {
+                    font-size: 0.35rem;
+                }
+            }
+        }
+    }
+}
+
+@keyframes portrait-scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+// Navigation par onglets
+.fighter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    
+    @media (max-width: 1024px) {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    @media (max-width: 768px) {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 480px) {
+        gap: 0.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .tab-button {
+        background: rgba(0, 0, 0, 0.7);
+        border: 2px solid #333;
+        color: #ccc;
+        padding: 0.8rem 1.2rem;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 5px 5px 0 0;
+        
+        @media (max-width: 768px) {
+            padding: 0.6rem 0.8rem;
+            font-size: 0.4rem;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 0.5rem 0.6rem;
+            font-size: 0.35rem;
+            flex: 1;
+            min-width: calc(50% - 0.1rem);
+        }
+        
+        &:hover {
+            border-color: #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        &.active {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// Contenu des informations
+.fighter-info {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 2rem;
+    min-height: 400px;
+    animation: info-fade-in 0.5s ease-out;
+    
+    @media (max-width: 1024px) {
+        padding: 1.5rem;
+        min-height: 350px;
+    }
+    
+    @media (max-width: 768px) {
+        padding: 1rem;
+        min-height: 300px;
+        border-radius: 8px;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.8rem;
+        min-height: 250px;
+        border-radius: 6px;
+    }
+    
+    h3, h4 {
+        color: #ff0040;
+        text-shadow: 0 0 8px rgba(255, 0, 64, 0.6);
+        margin-bottom: 1rem;
+        font-size: 0.8rem;
+        
+        @media (max-width: 768px) {
+            font-size: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+    }
+}
+
+@keyframes info-fade-in {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Contenu Profil
+.profile-content {
+    .profile-description {
+        margin-bottom: 2rem;
+        
+        p {
+            font-size: 0.6rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #ccc;
+            
+            @media (max-width: 768px) {
+                font-size: 0.5rem;
+            }
+        }
+    }
+    
+    .profile-stats {
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            
+            .stat-label {
+                font-size: 0.5rem;
+                color: #00ffff;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+            
+            .stat-value {
+                font-size: 0.5rem;
+                color: #fff;
+                text-align: right;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+        }
+    }
+}
+
+// Contenu Compétences
+.skills-content {
+    .skills-category {
+        margin-bottom: 2rem;
+        
+        h4 {
+            margin-bottom: 1rem;
+        }
+        
+        .skill-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            
+            .skill-name {
+                font-size: 0.5rem;
+                color: #fff;
+                min-width: 150px;
+                
+                @media (max-width: 1024px) {
+                    min-width: 130px;
+                }
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                    min-width: 100px;
+                }
+                
+                @media (max-width: 480px) {
+                    font-size: 0.35rem;
+                    min-width: 80px;
+                }
+            }
+            
+            .skill-progress {
+                flex: 1;
+                height: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 4px;
+                overflow: hidden;
+                position: relative;
+                
+                .skill-fill {
+                    height: 100%;
+                    background: linear-gradient(90deg, #ff0040, #00ffff);
+                    border-radius: 4px;
+                    animation: skill-fill 2s ease-out;
+                    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+                }
+            }
+            
+            .skill-level {
+                font-size: 0.4rem;
+                color: #00ffff;
+                min-width: 40px;
+                text-align: right;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.35rem;
+                }
+            }
+        }
+    }
+}
+
+@keyframes skill-fill {
+    0% { width: 0% !important; }
+}
+
+// Contenu Expérience
+.experience-content {
+    .experience-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            
+            @media (max-width: 768px) {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            
+            .exp-period {
+                font-size: 0.5rem;
+                color: #ff0040;
+                font-weight: bold;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+            
+            .exp-company {
+                font-size: 0.5rem;
+                color: #00ffff;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+        }
+        
+        .exp-role {
+            font-size: 0.6rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+            
+            @media (max-width: 768px) {
+                font-size: 0.5rem;
+            }
+        }
+        
+        .exp-description {
+            font-size: 0.5rem;
+            color: #ccc;
+            line-height: 1.5;
+            
+            @media (max-width: 768px) {
+                font-size: 0.4rem;
+            }
+        }
+    }
+    
+    .education-section {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid rgba(255, 255, 255, 0.1);
+        
+        .education-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            
+            @media (max-width: 768px) {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .edu-period {
+                font-size: 0.5rem;
+                color: #ff0040;
+                min-width: 100px;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+            
+            .edu-school {
+                font-size: 0.5rem;
+                color: #ccc;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+            }
+        }
+    }
+}
+
+// Contenu Projets
+.projects-content {
+    .project-item {
+        background: rgba(255, 0, 64, 0.1);
+        border: 2px solid rgba(255, 0, 64, 0.3);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        
+        .project-name {
+            font-size: 0.7rem;
+            color: #ff0040;
+            margin-bottom: 0.5rem;
+            
+            @media (max-width: 768px) {
+                font-size: 0.6rem;
+            }
+        }
+        
+        .project-type {
+            font-size: 0.5rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+            
+            @media (max-width: 768px) {
+                font-size: 0.4rem;
+            }
+        }
+        
+        .project-tech {
+            font-size: 0.4rem;
+            color: #00ffff;
+            
+            @media (max-width: 768px) {
+                font-size: 0.35rem;
+            }
+        }
+    }
+}
+
+// Contenu Contact
+.contact-content {
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        
+        @media (max-width: 1024px) {
+            gap: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 480px) {
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            
+            @media (max-width: 768px) {
+                padding: 1rem;
+                gap: 0.8rem;
+            }
+            
+            @media (max-width: 480px) {
+                padding: 0.8rem;
+                gap: 0.6rem;
+                border-radius: 8px;
+            }
+            
+            &:hover {
+                border-color: #00ffff;
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+                transform: translateY(-2px);
+            }
+            
+            .contact-icon {
+                font-size: 1.5rem;
+                min-width: 1.5rem;
+            }
+            
+            .contact-info {
+                display: flex;
+                flex-direction: column;
+                gap: 0.3rem;
+                
+                .contact-label {
+                    font-size: 0.4rem;
+                    color: #00ffff;
+                    text-transform: uppercase;
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.35rem;
+                    }
+                }
+                
+                .contact-value {
+                    font-size: 0.5rem;
+                    color: #fff;
+                    text-decoration: none;
+                    transition: color 0.3s ease;
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.4rem;
+                    }
+                    
+                    &:hover {
+                        color: #00ffff;
+                    }
+                }
+            }
+        }
+    }
+    
+    .availability-section {
+        background: rgba(255, 0, 64, 0.1);
+        border: 2px solid rgba(255, 0, 64, 0.3);
+        border-radius: 10px;
+        padding: 2rem;
+        
+        h4 {
+            color: #ff0040;
+            font-size: 0.7rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 8px rgba(255, 0, 64, 0.6);
+            
+            @media (max-width: 768px) {
+                font-size: 0.6rem;
+            }
+        }
+        
+        .availability-status {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            
+            .status-indicator {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                
+                &.online {
+                    background: #00ff00;
+                    box-shadow: 0 0 10px rgba(0, 255, 0, 0.6);
+                    animation: pulse-green 2s ease-in-out infinite;
+                }
+            }
+            
+            .status-text {
+                font-size: 0.6rem;
+                color: #00ff00;
+                font-weight: bold;
+                
+                @media (max-width: 768px) {
+                    font-size: 0.5rem;
+                }
+            }
+        }
+        
+        .availability-description {
+            font-size: 0.5rem;
+            color: #ccc;
+            line-height: 1.6;
+            
+            @media (max-width: 768px) {
+                font-size: 0.4rem;
+            }
+        }
+    }
+}
+
+@keyframes pulse-green {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.6);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+        transform: scale(1.1);
+    }
+}
+
+
+// Responsive mobile global
+@media (max-width: 768px) {
+    .about-container {
+        padding: 0;
+    }
+    
+    .fighter-header {
+        padding: 6rem 0 0.5rem 0;
+        margin-bottom: 1rem;
+    }
+    
+    .fighter-content {
+        padding: 0 0.5rem;
+    }
+    
+    .fighter-portrait {
+        position: static;
+        margin-bottom: 1rem;
+    }
+    
+    .fighter-info {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-container {
+        font-size: 14px; // Base font size plus petite
+    }
+    
+    .fighter-header {
+        padding: 5rem 0 0.5rem 0;
+    }
+    
+    .fighter-content {
+        padding: 0 0.3rem;
+    }
+}
+
+// Très petits écrans
+@media (max-width: 360px) {
+    .fighter-content {
+        padding: 0 0.2rem;
+    }
+    
+    .fighter-tabs .tab-button {
+        font-size: 0.3rem;
+        padding: 0.4rem 0.5rem;
+    }
+    
+    .fighter-info {
+        min-height: 200px;
+        padding: 0.6rem;
+    }
+}

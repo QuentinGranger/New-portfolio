@@ -1,30 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+    
+    <!-- Favicon optimisé -->
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/img/Favicon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/img/Favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/img/Favicon.png" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/img/Favicon.png" />
+    
+    <!-- Métadonnées essentielles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="theme-color" content="#ff0080" />
+    <meta name="msapplication-TileColor" content="#ff0080" />
+    
+    <!-- SEO - Métadonnées principales -->
+    <title>Quentin Savigny - Directeur Artistique & Développeur Full-Stack | Portfolio Arcade</title>
+    <meta name="description" content="Portfolio interactif de Quentin Savigny, Directeur Artistique et Développeur Full-Stack basé à Paris. Spécialisé en design graphique, motion design, développement web et direction créative. Découvrez mes projets dans une expérience arcade unique." />
+    <meta name="keywords" content="Quentin Savigny, Directeur Artistique, Développeur Full-Stack, Design Graphique, Motion Design, Développement Web, Portfolio, Paris, Freelance, Creative Director, UI/UX, React, JavaScript, SCSS, Branding, Identité Visuelle" />
+    <meta name="author" content="Quentin Savigny" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="fr" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://quentinsavigny.com/" />
+    <meta property="og:title" content="Quentin Savigny - Directeur Artistique & Développeur Full-Stack" />
+    <meta property="og:description" content="Portfolio interactif style arcade. Directeur Artistique et Développeur Full-Stack basé à Paris. Découvrez mes projets créatifs et techniques." />
+    <meta property="og:image" content="%PUBLIC_URL%/img/Favicon.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Quentin Savigny Portfolio" />
+    <meta property="og:locale" content="fr_FR" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://quentinsavigny.com/" />
+    <meta name="twitter:title" content="Quentin Savigny - Directeur Artistique & Développeur Full-Stack" />
+    <meta name="twitter:description" content="Portfolio interactif style arcade. Découvrez mes projets créatifs et techniques dans une expérience unique." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/img/Favicon.png" />
+    <meta name="twitter:creator" content="@qntn.exe" />
+    
+    <!-- LinkedIn -->
+    <meta property="article:author" content="https://www.linkedin.com/in/savigny-quentin/" />
+    
+    <!-- Schema.org pour Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Quentin Savigny",
+      "jobTitle": ["Directeur Artistique", "Développeur Full-Stack"],
+      "description": "Directeur Artistique et Développeur Full-Stack spécialisé en design graphique, motion design et développement web.",
+      "url": "https://quentinsavigny.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/savigny-quentin/",
+        "https://www.instagram.com/qntn.exe/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Paris",
+        "addressCountry": "FR"
+      },
+      "email": "da.quentin.savigny@gmail.com",
+      "knowsAbout": [
+        "Direction Artistique",
+        "Développement Web",
+        "Design Graphique",
+        "Motion Design",
+        "UI/UX Design",
+        "Branding",
+        "React",
+        "JavaScript",
+        "SCSS"
+      ],
+      "alumniOf": {
+        "@type": "Organization",
+        "name": "Formation en Design et Développement"
+      }
+    }
+    </script>
+    
+    <!-- Preconnect pour les performances -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Manifest pour PWA -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://quentinsavigny.com/" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

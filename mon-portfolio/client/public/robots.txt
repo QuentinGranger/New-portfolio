@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://quentinsavigny.com/sitemap.xml
+
+# Pages importantes
+Allow: /
+Allow: /menu
+Allow: /about
+Allow: /portfolio
+Allow: /contact
+
+# Ressources
+Allow: /img/
+Allow: /static/
+
+# Crawl-delay pour éviter la surcharge
+Crawl-delay: 1
+
+# Informations du site
+# Portfolio de Quentin Savigny
+# Directeur Artistique & Développeur Full-Stack
+# Paris, France

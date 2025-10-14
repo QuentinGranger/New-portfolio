@@ -1,0 +1,739 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+// Background solide avec dégradé contact
+.contact-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    background: 
+        radial-gradient(ellipse at center, 
+            rgba(0, 30, 20, 1) 0%,
+            rgba(0, 20, 15, 1) 30%,
+            rgba(0, 15, 10, 1) 60%,
+            rgba(0, 0, 0, 1) 100%
+        );
+    z-index: -3;
+}
+
+// Grille 3D de fond
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0, 255, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(0, 255, 255, 0.05) 2px, transparent 2px);
+    background-size: 60px 60px, 60px 60px, 120px 120px;
+    animation: grid-move 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+}
+
+// Particules flottantes
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite;
+    
+    &.particle-0 {
+        width: 4px;
+        height: 4px;
+        background: radial-gradient(circle, #00ff64, transparent);
+        box-shadow: 0 0 12px #00ff64;
+        top: 20%;
+        left: 15%;
+        animation-duration: 18s;
+        animation-delay: 0s;
+    }
+    
+    &.particle-1 {
+        width: 6px;
+        height: 6px;
+        background: radial-gradient(circle, #00ffff, transparent);
+        box-shadow: 0 0 18px #00ffff;
+        top: 70%;
+        left: 80%;
+        animation-duration: 14s;
+        animation-delay: -5s;
+    }
+    
+    &.particle-2 {
+        width: 3px;
+        height: 3px;
+        background: radial-gradient(circle, #64ff00, transparent);
+        box-shadow: 0 0 10px #64ff00;
+        top: 45%;
+        left: 70%;
+        animation-duration: 20s;
+        animation-delay: -10s;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-12px) translateX(6px);
+        opacity: 0.8;
+    }
+}
+
+// Halo lumineux central
+.central-halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 600px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 255, 100, 0.06) 0%,
+        rgba(0, 255, 255, 0.08) 40%,
+        rgba(100, 255, 0, 0.04) 70%,
+        transparent 100%
+    );
+    animation: halo-pulse 7s ease-in-out infinite;
+    z-index: 0;
+    
+    @media (max-width: 1024px) {
+        width: 700px;
+        height: 450px;
+    }
+    
+    @media (max-width: 768px) {
+        width: 500px;
+        height: 350px;
+    }
+    
+    @media (max-width: 480px) {
+        width: 350px;
+        height: 250px;
+    }
+}
+
+@keyframes halo-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.03);
+        opacity: 0.8;
+    }
+}
+
+// Effet CRT
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 100, 0.01) 2px,
+            rgba(0, 255, 100, 0.01) 4px
+        ),
+        radial-gradient(ellipse at center, 
+            transparent 60%, 
+            rgba(0, 0, 0, 0.1) 100%
+        );
+    pointer-events: none;
+    z-index: 999;
+    animation: crt-flicker 0.2s linear infinite;
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 1; }
+    97% { opacity: 1; }
+    98% { opacity: 0.97; }
+    100% { opacity: 1; }
+}
+
+.contact-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    @media (max-width: 768px) {
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: flex-start;
+        padding-top: 4rem;
+    }
+    
+    // Effet CRT principal
+    &::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 100, 0.01) 2px,
+            rgba(0, 255, 100, 0.01) 4px
+        );
+        pointer-events: none;
+        z-index: 1000;
+    }
+}
+
+.contact-content {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    height: calc(100vh - 40px);
+    margin-top: 180px;
+    
+    @media (max-width: 1200px) {
+        max-width: 1000px;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        margin-top: 150px;
+    }
+    
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem;
+        height: auto;
+        margin-top: 0;
+        margin-bottom: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+        padding: 0.5rem;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.3rem;
+        gap: 0.8rem;
+    }
+}
+
+// Terminal d'introduction
+.terminal-intro {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff64;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+    height: fit-content;
+    
+    @media (max-width: 768px) {
+        border-radius: 6px;
+    }
+    
+    @media (max-width: 480px) {
+        border-radius: 4px;
+        border-width: 1px;
+    }
+    
+    .terminal-header {
+        background: rgba(0, 255, 100, 0.2);
+        padding: 0.5rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #00ff64;
+        
+        .terminal-title {
+            font-size: 0.5rem;
+            color: #00ff64;
+            
+            @media (max-width: 768px) {
+                font-size: 0.4rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.35rem;
+            }
+        }
+        
+        .terminal-controls {
+            display: flex;
+            gap: 0.5rem;
+            
+            @media (max-width: 480px) {
+                gap: 0.3rem;
+            }
+            
+            .control-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                
+                @media (max-width: 480px) {
+                    width: 6px;
+                    height: 6px;
+                }
+                
+                &.red { background: #ff4444; }
+                &.yellow { background: #ffff44; }
+                &.green { background: #44ff44; }
+            }
+        }
+    }
+    
+    .terminal-body {
+        padding: 1rem;
+        min-height: 100px;
+        
+        @media (max-width: 768px) {
+            padding: 0.8rem;
+            min-height: 80px;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 0.6rem;
+            min-height: 60px;
+        }
+        
+        .terminal-text {
+            color: #00ff64;
+            font-size: 0.45rem;
+            line-height: 1.4;
+            margin: 0;
+            white-space: pre-wrap;
+            
+            @media (max-width: 768px) {
+                font-size: 0.4rem;
+                line-height: 1.3;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.35rem;
+                line-height: 1.2;
+            }
+        }
+        
+        .cursor {
+            color: #00ff64;
+            animation: cursor-blink 1s infinite;
+        }
+    }
+}
+
+@keyframes cursor-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+// Formulaire de contact
+.contact-form-container {
+    .contact-title {
+        font-size: 1.2rem;
+        color: #00ffff;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        text-shadow: 
+            0 0 10px rgba(0, 255, 255, 0.8),
+            0 0 20px rgba(0, 255, 255, 0.6);
+        animation: title-glow 3s ease-in-out infinite alternate;
+        
+        @media (max-width: 1024px) {
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (max-width: 360px) {
+            font-size: 0.7rem;
+        }
+    }
+}
+
+@keyframes title-glow {
+    0% {
+        text-shadow: 
+            0 0 10px rgba(0, 255, 255, 0.8),
+            0 0 20px rgba(0, 255, 255, 0.6);
+    }
+    100% {
+        text-shadow: 
+            0 0 15px rgba(0, 255, 255, 1),
+            0 0 25px rgba(0, 255, 255, 0.8),
+            0 0 35px rgba(0, 255, 255, 0.6);
+    }
+}
+
+.contact-form {
+    .form-group {
+        margin-bottom: 1rem;
+        
+        label {
+            display: block;
+            font-size: 0.6rem;
+            color: #00ff64;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 8px rgba(0, 255, 100, 0.6);
+            
+            @media (max-width: 768px) {
+                font-size: 0.5rem;
+                margin-bottom: 0.4rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.45rem;
+                margin-bottom: 0.3rem;
+            }
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #333;
+            border-radius: 4px;
+            padding: 0.8rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: #00ffff;
+            transition: all 0.3s ease;
+            
+            @media (max-width: 768px) {
+                padding: 0.6rem;
+                font-size: 0.45rem;
+            }
+            
+            @media (max-width: 480px) {
+                padding: 0.5rem;
+                font-size: 0.4rem;
+                border-radius: 3px;
+            }
+            
+            &::placeholder {
+                color: #666;
+            }
+            
+            &:focus {
+                outline: none;
+                border-color: #00ffff;
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+                background: rgba(0, 0, 0, 0.9);
+            }
+            
+            &:hover {
+                border-color: #00ff64;
+            }
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            
+            @media (max-width: 768px) {
+                min-height: 100px;
+            }
+            
+            @media (max-width: 480px) {
+                min-height: 80px;
+            }
+        }
+        
+        select {
+            cursor: pointer;
+            
+            option {
+                background: #000;
+                color: #00ffff;
+            }
+        }
+    }
+    
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(45deg, #00ff64, #00ffff);
+        border: none;
+        border-radius: 8px;
+        padding: 1rem 2rem;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.6rem;
+        color: #000;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 255, 100, 0.3);
+        
+        @media (max-width: 768px) {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.5rem;
+            border-radius: 6px;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.45rem;
+            border-radius: 4px;
+        }
+        
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 100, 0.5);
+            background: linear-gradient(45deg, #00ffff, #00ff64);
+        }
+        
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            animation: pulse 1s infinite;
+        }
+    }
+    
+    .submit-status {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(0, 255, 100, 0.2);
+        border: 2px solid #00ff64;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 0.5rem;
+        color: #00ff64;
+        animation: status-appear 0.5s ease-out;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes status-appear {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+// Informations de contact
+.contact-info {
+    .info-panel {
+        background: rgba(0, 0, 0, 0.8);
+        border: 2px solid #00ffff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        height: fit-content;
+        
+        @media (max-width: 768px) {
+            padding: 1rem;
+            border-radius: 6px;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 0.8rem;
+            border-radius: 4px;
+            border-width: 1px;
+        }
+        
+        h3 {
+            font-size: 0.7rem;
+            color: #00ffff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            
+            @media (max-width: 768px) {
+                font-size: 0.6rem;
+                margin-bottom: 1rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.5rem;
+                margin-bottom: 0.8rem;
+            }
+        }
+        
+        .contact-methods {
+            .contact-method {
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 1rem;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid #333;
+                
+                &:last-child {
+                    border-bottom: none;
+                }
+                
+                .method-label {
+                    font-size: 0.4rem;
+                    color: #00ff64;
+                    margin-bottom: 0.3rem;
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.35rem;
+                        margin-bottom: 0.2rem;
+                    }
+                    
+                    @media (max-width: 480px) {
+                        font-size: 0.3rem;
+                    }
+                }
+                
+                .method-value {
+                    font-size: 0.5rem;
+                    color: #00ffff;
+                    word-break: break-all;
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.4rem;
+                    }
+                    
+                    @media (max-width: 480px) {
+                        font-size: 0.35rem;
+                    }
+                    
+                    &.status-online {
+                        color: #00ff64;
+                        animation: status-blink 2s infinite;
+                    }
+                    
+                    &.method-link {
+                        text-decoration: none;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        position: relative;
+                        
+                        &:hover {
+                            color: #00ff64;
+                            text-shadow: 0 0 10px rgba(0, 255, 100, 0.8);
+                            transform: translateX(5px);
+                        }
+                        
+                        &:active {
+                            color: #64ff00;
+                            text-shadow: 0 0 15px rgba(100, 255, 0, 1);
+                        }
+                        
+                        &::before {
+                            content: '>';
+                            position: absolute;
+                            left: -15px;
+                            opacity: 0;
+                            transition: all 0.3s ease;
+                            color: #00ff64;
+                        }
+                        
+                        &:hover::before {
+                            opacity: 1;
+                            left: -20px;
+                            animation: link-arrow 0.6s ease-in-out infinite;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes status-blink {
+    0%, 90% { opacity: 1; }
+    95% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes link-arrow {
+    0%, 100% { 
+        transform: translateX(0px);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateX(3px);
+        opacity: 0.7;
+    }
+}
+
+// Optimisations supplémentaires pour très petits écrans
+@media (max-width: 360px) {
+    .contact-content {
+        padding: 0.2rem;
+        gap: 0.6rem;
+    }
+    
+    .terminal-intro .terminal-body {
+        padding: 0.4rem;
+        min-height: 40px;
+    }
+    
+    .contact-form .form-group {
+        margin-bottom: 0.8rem;
+        
+        input,
+        select,
+        textarea {
+            padding: 0.4rem;
+            font-size: 0.35rem;
+        }
+    }
+    
+    .contact-info .info-panel {
+        padding: 0.6rem;
+        
+        .contact-methods .contact-method {
+            margin-bottom: 0.8rem;
+            padding: 0.3rem 0;
+        }
+    }
+}

@@ -1,0 +1,698 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+// Background vidéo
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+// Overlay pour la vidéo
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); // Assombrit plus pour améliorer le contraste
+    z-index: -1;
+}
+
+.home-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; // Plein écran car header en position absolue
+    background: transparent; // Transparent pour laisser voir la vidéo
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Press Start 2P', monospace;
+    padding: 1rem;
+    
+    @media (max-width: 768px) {
+        padding: 0.5rem;
+        min-height: 100vh;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.3rem;
+    }
+    
+    // Effet CRT
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 0, 0.03) 2px,
+            rgba(0, 255, 0, 0.03) 4px
+        );
+        pointer-events: none;
+        z-index: 1000;
+    }
+    
+    // Grain vidéo
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 4px 4px;
+        opacity: 0.1;
+        animation: grain 0.2s infinite;
+        pointer-events: none;
+        z-index: 999;
+    }
+}
+
+// Animation grain
+@keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1px, -1px); }
+    20% { transform: translate(1px, -1px); }
+    30% { transform: translate(-1px, 1px); }
+    40% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, 0); }
+    60% { transform: translate(1px, 0); }
+    70% { transform: translate(0, -1px); }
+    80% { transform: translate(0, 1px); }
+    90% { transform: translate(-1px, -1px); }
+}
+
+// Overlay CRT
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 998;
+}
+
+// Halo central
+.central-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(138, 43, 226, 0.2) 0%,
+        rgba(0, 191, 255, 0.1) 30%,
+        rgba(255, 20, 147, 0.05) 60%,
+        transparent 100%
+    );
+    animation: pulse-glow 4s ease-in-out infinite;
+    z-index: 1;
+    
+    @media (max-width: 1024px) {
+        width: 600px;
+        height: 450px;
+    }
+    
+    @media (max-width: 768px) {
+        width: 400px;
+        height: 300px;
+    }
+    
+    @media (max-width: 480px) {
+        width: 300px;
+        height: 200px;
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+// Particules flottantes
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(0, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: float 10s infinite linear;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: 4px;
+        height: 4px;
+        background: rgba(0, 255, 255, 0.3);
+        border-radius: 50%;
+    }
+}
+
+// Particules avec positions aléatoires
+.particle-0 { left: 10%; top: 20%; animation-delay: 0s; animation-duration: 8s; }
+.particle-1 { left: 25%; top: 80%; animation-delay: 1s; animation-duration: 12s; }
+.particle-2 { left: 60%; top: 10%; animation-delay: 2s; animation-duration: 10s; }
+.particle-3 { left: 80%; top: 60%; animation-delay: 3s; animation-duration: 9s; }
+.particle-4 { left: 15%; top: 90%; animation-delay: 4s; animation-duration: 11s; }
+.particle-5 { left: 90%; top: 30%; animation-delay: 5s; animation-duration: 8s; }
+.particle-6 { left: 40%; top: 70%; animation-delay: 6s; animation-duration: 13s; }
+.particle-7 { left: 70%; top: 15%; animation-delay: 7s; animation-duration: 9s; }
+.particle-8 { left: 5%; top: 50%; animation-delay: 8s; animation-duration: 10s; }
+.particle-9 { left: 95%; top: 85%; animation-delay: 9s; animation-duration: 12s; }
+.particle-10 { left: 30%; top: 5%; animation-delay: 2s; animation-duration: 11s; }
+.particle-11 { left: 75%; top: 95%; animation-delay: 3s; animation-duration: 8s; }
+.particle-12 { left: 20%; top: 40%; animation-delay: 4s; animation-duration: 14s; }
+.particle-13 { left: 85%; top: 75%; animation-delay: 5s; animation-duration: 9s; }
+.particle-14 { left: 50%; top: 25%; animation-delay: 6s; animation-duration: 10s; }
+.particle-15 { left: 35%; top: 85%; animation-delay: 7s; animation-duration: 12s; }
+.particle-16 { left: 65%; top: 35%; animation-delay: 8s; animation-duration: 8s; }
+.particle-17 { left: 45%; top: 65%; animation-delay: 1s; animation-duration: 13s; }
+.particle-18 { left: 55%; top: 45%; animation-delay: 9s; animation-duration: 11s; }
+.particle-19 { left: 12%; top: 75%; animation-delay: 0.5s; animation-duration: 9s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(#{random(200) - 100}px);
+        opacity: 0;
+    }
+}
+
+// Logo principal
+.home-logo {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-bottom: 80px;
+    animation: logo-entrance 2s ease-out;
+    
+    @media (max-width: 768px) {
+        margin-bottom: 60px;
+    }
+    
+    @media (max-width: 480px) {
+        margin-bottom: 40px;
+    }
+    
+    .logo-image {
+        max-width: 400px;
+        width: 90%;
+        height: auto;
+        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6))
+                drop-shadow(0 0 40px rgba(255, 0, 255, 0.4))
+                drop-shadow(0 0 60px rgba(0, 255, 255, 0.3));
+        animation: logo-glow 3s ease-in-out infinite alternate;
+        transition: all 0.3s ease;
+        
+        @media (max-width: 768px) {
+            max-width: 320px;
+            width: 85%;
+        }
+        
+        @media (max-width: 480px) {
+            max-width: 280px;
+            width: 80%;
+        }
+        
+        @media (max-width: 360px) {
+            max-width: 240px;
+            width: 75%;
+        }
+        
+        &:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.8))
+                    drop-shadow(0 0 50px rgba(255, 0, 255, 0.6))
+                    drop-shadow(0 0 70px rgba(0, 255, 255, 0.5));
+        }
+    }
+    
+    .logo-subtitle {
+        font-size: 0.8rem;
+        color: #00ffff;
+        margin-top: 1rem;
+        letter-spacing: 0.3em;
+        text-shadow: 0 0 10px #00ffff;
+        animation: subtitle-glow 2s ease-in-out infinite alternate;
+        
+        @media (max-width: 768px) {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            margin-top: 0.8rem;
+        }
+        
+        @media (max-width: 360px) {
+            font-size: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+    }
+}
+
+@keyframes logo-entrance {
+    0% {
+        transform: scale(0.5) rotateY(180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotateY(90deg);
+    }
+    100% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes logo-glow {
+    0% {
+        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6))
+                drop-shadow(0 0 40px rgba(255, 0, 255, 0.4))
+                drop-shadow(0 0 60px rgba(0, 255, 255, 0.3));
+    }
+    100% {
+        filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.8))
+                drop-shadow(0 0 50px rgba(255, 0, 255, 0.6))
+                drop-shadow(0 0 70px rgba(0, 255, 255, 0.5))
+                drop-shadow(0 0 90px rgba(255, 0, 255, 0.4));
+    }
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes logo-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes subtitle-glow {
+    0% { 
+        text-shadow: 0 0 10px #00ffff;
+        opacity: 0.8;
+    }
+    100% { 
+        text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+        opacity: 1;
+    }
+}
+
+// Easter egg effet
+.easter-egg-active {
+    .logo-image {
+        animation: easter-egg-glitch 3s ease-in-out !important;
+    }
+}
+
+@keyframes easter-egg-glitch {
+    0%, 100% { 
+        transform: translate(0);
+        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.6));
+    }
+    10% { 
+        transform: translate(-4px, 2px) scale(1.02);
+        filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.8));
+    }
+    20% { 
+        transform: translate(4px, -2px) scale(0.98);
+        filter: drop-shadow(0 0 30px rgba(0, 255, 0, 0.8));
+    }
+    30% { 
+        transform: translate(-2px, -4px) scale(1.01);
+        filter: drop-shadow(0 0 30px rgba(0, 0, 255, 0.8));
+    }
+    40% { 
+        transform: translate(2px, 4px) scale(0.99);
+        filter: drop-shadow(0 0 30px rgba(255, 255, 0, 0.8));
+    }
+    50% { 
+        transform: translate(-4px, 0) scale(1.03);
+        filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.8));
+    }
+    60% { 
+        transform: translate(4px, 0) scale(0.97);
+        filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.8));
+    }
+    70% { 
+        transform: translate(0, -4px) scale(1.01);
+        filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8));
+    }
+    80% { 
+        transform: translate(0, 4px) scale(0.99);
+        filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.8));
+    }
+    90% { 
+        transform: translate(-2px, 2px) scale(1.02);
+        filter: drop-shadow(0 0 30px rgba(100, 255, 200, 0.8));
+    }
+}
+
+// Insert Coin
+.insert-coin {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 40px;
+    
+    @media (max-width: 768px) {
+        margin-bottom: 30px;
+    }
+    
+    @media (max-width: 480px) {
+        margin-bottom: 20px;
+    }
+}
+
+.blinking-text {
+    font-size: 1.5rem;
+    color: #ffff00;
+    text-shadow: 0 0 15px #ffff00;
+    animation: blink 1.5s infinite;
+    letter-spacing: 0.2em;
+    
+    @media (max-width: 768px) {
+        font-size: 1.3rem;
+        letter-spacing: 0.15em;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.1rem;
+        letter-spacing: 0.1em;
+    }
+    
+    @media (max-width: 360px) {
+        font-size: 1rem;
+    }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+// Press Start
+.press-start {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    animation: press-start-entrance 0.5s ease-out;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        transform: scale(1.1);
+        
+        .press-start-text {
+            text-shadow: 0 0 25px #ff0080, 0 0 35px #ff0080;
+        }
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+@keyframes press-start-entrance {
+    0% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.press-start-text {
+    font-size: 2rem;
+    color: #ff0080;
+    text-shadow: 0 0 15px #ff0080;
+    letter-spacing: 0.2em;
+    animation: press-start-pulse 2s ease-in-out infinite;
+    display: block;
+    margin-bottom: 0.5rem;
+    
+    @media (max-width: 768px) {
+        font-size: 1.7rem;
+        letter-spacing: 0.15em;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.4rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.4rem;
+    }
+    
+    @media (max-width: 360px) {
+        font-size: 1.2rem;
+    }
+}
+
+.press-start-hint {
+    font-size: 0.8rem;
+    color: #888;
+    text-shadow: 0 0 5px #888;
+    letter-spacing: 0.1em;
+    display: block;
+    animation: hint-fade 3s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        font-size: 0.7rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 0.6rem;
+        letter-spacing: 0.05em;
+    }
+    
+    @media (max-width: 360px) {
+        font-size: 0.5rem;
+    }
+}
+
+@keyframes press-start-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        text-shadow: 0 0 15px #ff0080;
+    }
+    50% { 
+        transform: scale(1.05);
+        text-shadow: 0 0 25px #ff0080, 0 0 35px #ff0080;
+    }
+}
+
+@keyframes hint-fade {
+    0%, 100% { 
+        opacity: 0.6;
+    }
+    50% { 
+        opacity: 1;
+        text-shadow: 0 0 8px #888;
+    }
+}
+
+// Footer arcade
+.arcade-footer {
+    position: relative;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 800px;
+    z-index: 10;
+    
+    @media (max-width: 768px) {
+        margin-top: 1.5rem;
+        width: 95%;
+    }
+    
+    @media (max-width: 480px) {
+        margin-top: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .copyright, .credits {
+        font-size: 0.6rem;
+        color: #888;
+        letter-spacing: 0.1em;
+        
+        @media (max-width: 768px) {
+            font-size: 0.5rem;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.45rem;
+            letter-spacing: 0.05em;
+        }
+        
+        @media (max-width: 360px) {
+            font-size: 0.4rem;
+        }
+    }
+    
+    .credits {
+        color: #00ff00;
+        text-shadow: 0 0 5px #00ff00;
+    }
+}
+
+
+// Loading overlay
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    
+    .loading-text {
+        text-align: center;
+        color: #00ff00;
+        font-size: 1.2rem;
+        letter-spacing: 0.2em;
+        
+        @media (max-width: 768px) {
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+        
+        @media (max-width: 360px) {
+            font-size: 0.8rem;
+        }
+        
+        div {
+            margin: 1rem 0;
+            animation: loading-blink 1s infinite;
+            
+            @media (max-width: 480px) {
+                margin: 0.8rem 0;
+            }
+            
+            &:nth-child(2) {
+                animation-delay: 0.5s;
+            }
+        }
+    }
+}
+
+@keyframes loading-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+// Transition sortante
+.transition-out {
+    .home-logo {
+        animation: logo-glitch-out 1s ease-in-out forwards;
+    }
+    
+    .loading-overlay {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+@keyframes logo-glitch-out {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1) skew(5deg); }
+    50% { transform: scale(0.9) skew(-5deg); }
+    75% { transform: scale(1.2) skew(10deg); }
+    100% { 
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .home-logo {
+        .logo-image {
+            max-width: 300px;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.6rem;
+        }
+    }
+    
+    .blinking-text {
+        font-size: 1.2rem;
+    }
+    
+    .press-start-text {
+        font-size: 1.5rem;
+    }
+    
+    .arcade-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        
+        .copyright, .credits {
+            font-size: 0.5rem;
+        }
+    }
+}

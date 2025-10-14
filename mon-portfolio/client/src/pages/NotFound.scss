@@ -1,0 +1,697 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+// Container principal
+.notfound-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+// Background d'erreur
+.error-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, 
+            rgba(255, 0, 0, 0.1) 0%,
+            rgba(100, 0, 0, 0.05) 30%,
+            rgba(0, 0, 0, 1) 70%
+        );
+    z-index: -3;
+}
+
+// Overlay de glitch
+.glitch-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 0, 0, 0.03) 2px,
+            rgba(255, 0, 0, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 0, 0.02) 2px,
+            rgba(0, 255, 0, 0.02) 4px
+        );
+    animation: glitch-overlay 0.3s infinite;
+    z-index: -2;
+}
+
+@keyframes glitch-overlay {
+    0%, 90% { 
+        transform: translate(0);
+        opacity: 1;
+    }
+    92% { 
+        transform: translate(2px, 0);
+        opacity: 0.8;
+    }
+    94% { 
+        transform: translate(-2px, 0);
+        opacity: 0.9;
+    }
+    96% { 
+        transform: translate(1px, 0);
+        opacity: 0.7;
+    }
+    100% { 
+        transform: translate(0);
+        opacity: 1;
+    }
+}
+
+// Scanlines CRT
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.03) 2px,
+        rgba(255, 255, 255, 0.03) 4px
+    );
+    animation: scanlines-move 0.1s linear infinite;
+    z-index: 998;
+    pointer-events: none;
+}
+
+@keyframes scanlines-move {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+// Bruit visuel
+.noise {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 4px 4px;
+    animation: noise-animation 0.2s infinite;
+    z-index: 997;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+@keyframes noise-animation {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-1px, 1px); }
+    50% { transform: translate(1px, -1px); }
+    75% { transform: translate(-1px, -1px); }
+    100% { transform: translate(1px, 1px); }
+}
+
+// Particules d'erreur
+.error-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.error-particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: error-float 8s ease-in-out infinite;
+    
+    &.error-particle-0 {
+        width: 6px;
+        height: 6px;
+        background: radial-gradient(circle, #ff0040, transparent);
+        box-shadow: 0 0 15px #ff0040;
+        top: 20%;
+        left: 10%;
+        animation-duration: 12s;
+        animation-delay: 0s;
+    }
+    
+    &.error-particle-1 {
+        width: 4px;
+        height: 4px;
+        background: radial-gradient(circle, #ff4000, transparent);
+        box-shadow: 0 0 10px #ff4000;
+        top: 60%;
+        left: 85%;
+        animation-duration: 10s;
+        animation-delay: -3s;
+    }
+    
+    &.error-particle-2 {
+        width: 8px;
+        height: 8px;
+        background: radial-gradient(circle, #ff0080, transparent);
+        box-shadow: 0 0 20px #ff0080;
+        top: 40%;
+        left: 75%;
+        animation-duration: 15s;
+        animation-delay: -6s;
+    }
+}
+
+@keyframes error-float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-15px) translateX(8px) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+// Contenu principal
+.error-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+    
+    @media (max-width: 768px) {
+        padding: 1rem;
+        max-width: 90%;
+    }
+}
+
+// Titre avec effet glitch
+.error-title-container {
+    margin-bottom: 3rem;
+    
+    @media (max-width: 768px) {
+        margin-bottom: 2rem;
+    }
+}
+
+.error-title {
+    font-size: 2.5rem;
+    color: #ff0040;
+    text-shadow: 
+        0 0 10px #ff0040,
+        0 0 20px #ff0040,
+        0 0 30px #ff0040;
+    margin: 0;
+    position: relative;
+    animation: title-flicker 2s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        font-size: 1.8rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.2rem;
+    }
+}
+
+.glitch-text {
+    position: relative;
+    
+    &::before,
+    &::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    
+    &::before {
+        animation: glitch-1 0.5s infinite;
+        color: #00ffff;
+        z-index: -1;
+    }
+    
+    &::after {
+        animation: glitch-2 0.5s infinite;
+        color: #ffff00;
+        z-index: -2;
+    }
+}
+
+@keyframes title-flicker {
+    0%, 95% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 10px #ff0040,
+            0 0 20px #ff0040,
+            0 0 30px #ff0040;
+    }
+    96% { 
+        opacity: 0.8;
+        text-shadow: 
+            0 0 15px #ff0040,
+            0 0 25px #ff0040;
+    }
+    97% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 20px #ff0040,
+            0 0 40px #ff0040;
+    }
+    98% { 
+        opacity: 0.9;
+    }
+    100% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 10px #ff0040,
+            0 0 20px #ff0040,
+            0 0 30px #ff0040;
+    }
+}
+
+@keyframes glitch-1 {
+    0%, 90% { 
+        transform: translate(0);
+        opacity: 0;
+    }
+    91% { 
+        transform: translate(-2px, -1px);
+        opacity: 0.7;
+    }
+    92% { 
+        transform: translate(2px, 1px);
+        opacity: 0.5;
+    }
+    93% { 
+        transform: translate(-1px, 0);
+        opacity: 0.8;
+    }
+    100% { 
+        transform: translate(0);
+        opacity: 0;
+    }
+}
+
+@keyframes glitch-2 {
+    0%, 85% { 
+        transform: translate(0);
+        opacity: 0;
+    }
+    86% { 
+        transform: translate(1px, 1px);
+        opacity: 0.6;
+    }
+    87% { 
+        transform: translate(-2px, -1px);
+        opacity: 0.4;
+    }
+    88% { 
+        transform: translate(1px, -1px);
+        opacity: 0.7;
+    }
+    100% { 
+        transform: translate(0);
+        opacity: 0;
+    }
+}
+
+// Avatar KO
+.ko-avatar {
+    margin: 2rem 0;
+    display: flex;
+    justify-content: center;
+    
+    @media (max-width: 768px) {
+        margin: 1.5rem 0;
+    }
+}
+
+.avatar-silhouette {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: 
+        radial-gradient(ellipse at center, 
+            rgba(255, 0, 64, 0.3) 0%,
+            rgba(0, 0, 0, 0.8) 70%
+        );
+    border-radius: 50%;
+    border: 3px solid #ff0040;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ko-pulse 1.5s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        width: 100px;
+        height: 100px;
+    }
+    
+    @media (max-width: 480px) {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+.ko-effects {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.smoke-effect {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 60px;
+    background: 
+        radial-gradient(ellipse at bottom, 
+            rgba(255, 255, 255, 0.3) 0%,
+            rgba(128, 128, 128, 0.2) 50%,
+            transparent 100%
+        );
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: smoke-rise 2s ease-in-out infinite;
+}
+
+.ko-text {
+    font-size: 1.2rem;
+    color: #ff0040;
+    text-shadow: 
+        0 0 10px #ff0040,
+        0 0 20px #ff0040;
+    animation: ko-flash 0.8s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        font-size: 1rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 0.8rem;
+    }
+}
+
+@keyframes ko-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255, 0, 64, 0.8);
+    }
+}
+
+@keyframes smoke-rise {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-20px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes ko-flash {
+    0%, 50% { opacity: 1; }
+    25%, 75% { opacity: 0.5; }
+}
+
+// Messages d'erreur
+.error-message {
+    margin: 2rem 0;
+    
+    @media (max-width: 768px) {
+        margin: 1.5rem 0;
+    }
+}
+
+.error-description {
+    font-size: 0.8rem;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    margin: 0 0 1rem 0;
+    line-height: 1.6;
+    
+    @media (max-width: 768px) {
+        font-size: 0.7rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 0.6rem;
+    }
+}
+
+.error-instruction {
+    font-size: 0.7rem;
+    color: #00ffff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+    margin: 0;
+    animation: instruction-blink 2s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        font-size: 0.6rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 0.5rem;
+    }
+}
+
+@keyframes instruction-blink {
+    0%, 70% { opacity: 1; }
+    85% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+// Bouton START
+.start-button {
+    background: linear-gradient(45deg, #ff0040, #ff4000);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    box-shadow: 
+        0 0 20px rgba(255, 0, 64, 0.5),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: button-pulse 2s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.7rem;
+        gap: 0.8rem;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.6rem;
+        gap: 0.6rem;
+    }
+    
+    .button-icon {
+        font-size: 1.2rem;
+        animation: icon-bounce 1s ease-in-out infinite;
+        
+        @media (max-width: 768px) {
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.8rem;
+        }
+    }
+    
+    &:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 
+            0 0 30px rgba(255, 0, 64, 0.8),
+            0 6px 20px rgba(0, 0, 0, 0.4);
+        background: linear-gradient(45deg, #ff4000, #ff0040);
+    }
+    
+    &:active {
+        transform: translateY(-1px) scale(1.02);
+    }
+}
+
+@keyframes button-pulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(255, 0, 64, 0.5),
+            0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 30px rgba(255, 0, 64, 0.8),
+            0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes icon-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+// Countdown
+.continue-countdown {
+    position: fixed;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ffff00;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 0 25px rgba(255, 255, 0, 0.5);
+    animation: countdown-appear 0.5s ease-out;
+    
+    @media (max-width: 768px) {
+        bottom: 2rem;
+        padding: 1rem;
+        left: 1rem;
+        right: 1rem;
+        transform: none;
+    }
+}
+
+.countdown-text {
+    font-size: 0.8rem;
+    color: #ffff00;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+    margin-bottom: 0.5rem;
+    
+    @media (max-width: 768px) {
+        font-size: 0.7rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 0.6rem;
+    }
+}
+
+.countdown-timer {
+    font-size: 2rem;
+    color: #ff0040;
+    text-shadow: 
+        0 0 15px #ff0040,
+        0 0 30px #ff0040;
+    margin-bottom: 1rem;
+    animation: timer-pulse 1s ease-in-out infinite;
+    
+    @media (max-width: 768px) {
+        font-size: 1.5rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.2rem;
+    }
+}
+
+.countdown-bar {
+    width: 200px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #ffff00;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto;
+    
+    @media (max-width: 768px) {
+        width: 150px;
+        height: 6px;
+    }
+}
+
+.countdown-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0040, #ffff00);
+    transition: width 1s linear;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+}
+
+@keyframes countdown-appear {
+    0% {
+        transform: translateX(-50%) translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes timer-pulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 
+            0 0 15px #ff0040,
+            0 0 30px #ff0040;
+    }
+    50% {
+        transform: scale(1.1);
+        text-shadow: 
+            0 0 20px #ff0040,
+            0 0 40px #ff0040,
+            0 0 60px #ff0040;
+    }
+}
+
+// Effet CRT global
+.crt-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, 
+            transparent 60%, 
+            rgba(0, 0, 0, 0.2) 100%
+        );
+    pointer-events: none;
+    z-index: 999;
+    animation: crt-flicker 0.15s linear infinite;
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 1; }
+    98% { opacity: 1; }
+    99% { opacity: 0.98; }
+    100% { opacity: 1; }
+}
