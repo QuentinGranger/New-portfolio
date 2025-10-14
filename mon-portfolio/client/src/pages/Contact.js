@@ -42,7 +42,7 @@ const Contact = () => {
         }, 50);
 
         return () => clearInterval(timer);
-    }, []);
+    }, [introText]);
 
     // Son d'arcade
     const playArcadeSound = (frequency = 440, duration = 0.1) => {

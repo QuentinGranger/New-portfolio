@@ -1,22 +1,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import './Portfolio.scss';
 
 const Portfolio = () => {
-    const navigate = useNavigate();
     const location = useLocation();
     const [selectedArena, setSelectedArena] = useState(null);
     const [imageKey, setImageKey] = useState(0); // Pour forcer la re-animation
-    const [filter, setFilter] = useState('all');
     const [currentIndex, setCurrentIndex] = useState(0);
 
     // Récupération du filtre depuis l'URL
     useEffect(() => {
         const urlParams = new URLSearchParams(location.search);
         const filterParam = urlParams.get('filter');
-        if (filterParam) {
-            setFilter(filterParam);
-        }
+        // Pour l'instant on n'utilise pas le filtre mais on garde la logique
+        console.log('Filter param:', filterParam);
     }, [location]);
 
 
@@ -356,7 +353,7 @@ const Portfolio = () => {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [currentIndex, navigateProjects, handleArenaSelect]);
+    }, [currentIndex, navigateProjects, handleArenaSelect, filteredProjects]);
 
     const handleArenaHover = () => {
         playArcadeSound(700, 0.1);
