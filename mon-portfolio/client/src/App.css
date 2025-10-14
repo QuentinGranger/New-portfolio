@@ -19,6 +19,8 @@ body {
   padding: 0;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  background: transparent; /* Laisser voir le background général */
+  min-height: 100vh;
 }
 
 .App-logo {
