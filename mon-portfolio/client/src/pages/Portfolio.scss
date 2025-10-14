@@ -360,6 +360,33 @@
         }
     }
     
+    &.focused {
+        outline: 3px solid #00ffff;
+        outline-offset: 2px;
+        transform: translateY(-3px) scale(1.05);
+        
+        .arena-image {
+            filter: brightness(1.15) drop-shadow(0 0 15px rgba(0, 255, 255, 0.7));
+        }
+        
+        .arena-overlay {
+            opacity: 0.9;
+            background: rgba(0, 255, 255, 0.1);
+        }
+    }
+    
+    &.focused.selected {
+        outline-color: #ffd700;
+        
+        .arena-image {
+            filter: brightness(1.4) drop-shadow(0 0 35px rgba(255, 215, 0, 1));
+        }
+        
+        .arena-overlay {
+            background: rgba(255, 215, 0, 0.3);
+        }
+    }
+    
     // Effet tactile sur mobile
     &:active,
     &.touching {
@@ -583,7 +610,7 @@
             font-size: 0.7rem;
             color: #fff;
             text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
             line-height: 1.6;
             
             @media (max-width: 768px) {
@@ -592,6 +619,37 @@
             
             @media (max-width: 480px) {
                 font-size: 0.5rem;
+            }
+        }
+        
+        .invitation-controls {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            
+            @media (max-width: 768px) {
+                font-size: 0.45rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.4rem;
+            }
+            
+            .control-key {
+                background: rgba(0, 255, 255, 0.2);
+                border: 1px solid rgba(0, 255, 255, 0.5);
+                border-radius: 4px;
+                padding: 0.2rem 0.4rem;
+                color: #00ffff;
+                text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+                margin: 0 0.2rem;
+                
+                @media (max-width: 480px) {
+                    padding: 0.15rem 0.3rem;
+                    margin: 0 0.1rem;
+                }
             }
         }
         

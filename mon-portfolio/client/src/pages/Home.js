@@ -4,18 +4,13 @@ import './Home.scss';
 
 const Home = () => {
     const navigate = useNavigate();
-    const [showPressStart, setShowPressStart] = useState(false);
+    const [showPressStart, setShowPressStart] = useState(true);
     const [credits, setCredits] = useState(0);
     const [konamiSequence, setKonamiSequence] = useState([]);
     
     const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
 
     useEffect(() => {
-        // Afficher "PRESS START" après 3 secondes
-        const timer = setTimeout(() => {
-            setShowPressStart(true);
-        }, 3000);
-
         // Écouter les touches pour le code Konami et navigation
         const handleKeyDown = (event) => {
             // Navigation avec Espace ou Entrée
@@ -38,7 +33,6 @@ const Home = () => {
         window.addEventListener('keydown', handleKeyDown);
         
         return () => {
-            clearTimeout(timer);
             window.removeEventListener('keydown', handleKeyDown);
         };
     }, [konamiSequence]);

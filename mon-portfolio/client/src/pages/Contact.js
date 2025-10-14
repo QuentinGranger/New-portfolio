@@ -15,7 +15,20 @@ const Contact = () => {
     const [terminalText, setTerminalText] = useState('');
 
     // Texte d'introduction qui s'affiche comme dans un terminal
-    const introText = "INITIALISATION DU PROTOCOLE DE COMMUNICATION...\nCONNEXION ETABLIE\nPRET A RECEVOIR LA TRANSMISSION";
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+    
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+    
+    const introText = isMobile 
+        ? "CONNEXION ETABLIE\n> FORMULAIRE DE CONTACT ACTIF\n> REMPLISSEZ LES CHAMPS CI-DESSOUS"
+        : "INITIALISATION DU PROTOCOLE DE COMMUNICATION...\nCONNEXION ETABLIE\n> FORMULAIRE DE CONTACT ACTIF\n> PRÊT À RECEVOIR VOTRE MESSAGE\n> REMPLISSEZ LES CHAMPS CI-DESSOUS";
 
     useEffect(() => {
         let index = 0;
@@ -152,11 +165,23 @@ const Contact = () => {
                 
                 {/* Formulaire de contact */}
                 <div className="contact-form-container">
-                    <h1 className="contact-title">ETABLIR LE CONTACT</h1>
+                    <div className="contact-header">
+                        <h1 className="contact-title">📧 FORMULAIRE DE CONTACT</h1>
+                        <p className="contact-subtitle">
+                            Envoyez-moi un message directement via ce formulaire sécurisé
+                        </p>
+                        <div className="contact-benefits">
+                            <span className="benefit">✓ Réponse sous 24h</span>
+                            <span className="benefit">✓ Contact direct</span>
+                            <span className="benefit">✓ Sécurisé</span>
+                        </div>
+                    </div>
                     
                     <form onSubmit={handleSubmit} className="contact-form">
                         <div className="form-group">
-                            <label htmlFor="name">INDICATIF</label>
+                            <label htmlFor="name">
+                                👤 VOTRE NOM <span className="required">*</span>
+                            </label>
                             <input
                                 type="text"
                                 id="name"
@@ -165,12 +190,15 @@ const Contact = () => {
                                 onChange={handleInputChange}
                                 onFocus={handleFocus}
                                 required
-                                placeholder="Entrez votre indicatif..."
+                                placeholder="Ex: Jean Dupont"
                             />
+                            <small className="field-help">Comment puis-je vous appeler ?</small>
                         </div>
                         
                         <div className="form-group">
-                            <label htmlFor="email">FREQUENCE</label>
+                            <label htmlFor="email">
+                                📧 VOTRE EMAIL <span className="required">*</span>
+                            </label>
                             <input
                                 type="email"
                                 id="email"
@@ -179,12 +207,15 @@ const Contact = () => {
                                 onChange={handleInputChange}
                                 onFocus={handleFocus}
                                 required
-                                placeholder="votre.frequence@domaine.com"
+                                placeholder="votre.email@exemple.com"
                             />
+                            <small className="field-help">Pour que je puisse vous répondre</small>
                         </div>
                         
                         <div className="form-group">
-                            <label htmlFor="subject">TYPE DE MISSION</label>
+                            <label htmlFor="subject">
+                                🎯 SUJET DE VOTRE MESSAGE <span className="required">*</span>
+                            </label>
                             <select
                                 id="subject"
                                 name="subject"
@@ -193,17 +224,20 @@ const Contact = () => {
                                 onFocus={handleFocus}
                                 required
                             >
-                                <option value="">Sélectionnez le type de mission...</option>
-                                <option value="collaboration">DEMANDE DE COLLABORATION</option>
-                                <option value="project">PROPOSITION DE PROJET</option>
-                                <option value="freelance">MISSION FREELANCE</option>
-                                <option value="question">DEMANDE D'INFORMATIONS</option>
-                                <option value="other">AUTRE TRANSMISSION</option>
+                                <option value="">Choisissez le motif de votre contact...</option>
+                                <option value="collaboration">💼 Demande de collaboration</option>
+                                <option value="project">🚀 Proposition de projet</option>
+                                <option value="freelance">⚡ Mission freelance</option>
+                                <option value="question">❓ Demande d'informations</option>
+                                <option value="other">💬 Autre sujet</option>
                             </select>
+                            <small className="field-help">Cela m'aide à mieux comprendre votre demande</small>
                         </div>
                         
                         <div className="form-group">
-                            <label htmlFor="message">DONNEES DE TRANSMISSION</label>
+                            <label htmlFor="message">
+                                💬 VOTRE MESSAGE <span className="required">*</span>
+                            </label>
                             <textarea
                                 id="message"
                                 name="message"
@@ -212,8 +246,11 @@ const Contact = () => {
                                 onFocus={handleFocus}
                                 required
                                 rows="6"
-                                placeholder="Entrez vos données de message..."
+                                placeholder="Décrivez votre projet, vos besoins, vos questions... Plus vous êtes précis, mieux je pourrai vous aider !"
                             ></textarea>
+                            <small className="field-help">
+                                {formData.message.length}/500 caractères recommandés
+                            </small>
                         </div>
                         
                         <button 
@@ -221,8 +258,15 @@ const Contact = () => {
                             className="submit-btn"
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? 'TRANSMISSION...' : 'ENVOYER TRANSMISSION'}
+                            <span className="btn-icon">📤</span>
+                            {isSubmitting ? '⏳ ENVOI EN COURS...' : '🚀 ENVOYER MON MESSAGE'}
                         </button>
+                        
+                        <div className="form-footer">
+                            <p className="privacy-note">
+                                🔒 Vos données sont sécurisées et ne seront utilisées que pour vous répondre
+                            </p>
+                        </div>
                         
                         {submitStatus && (
                             <div className="submit-status">

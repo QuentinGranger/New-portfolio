@@ -630,64 +630,192 @@
 
 // Contenu Compétences
 .skills-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
     .skills-category {
-        margin-bottom: 2rem;
+        background: rgba(0, 0, 0, 0.4);
+        border: 2px solid rgba(0, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 0;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        
+        @media (max-width: 768px) {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 1rem;
+        }
+        
+        // Effet de glow au hover
+        &:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        // Effet de fond animé
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 255, 255, 0.1), 
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+        
+        &:hover::before {
+            left: 100%;
+        }
         
         h4 {
-            margin-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.7rem;
+            color: #00ffff;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+            
+            @media (max-width: 768px) {
+                font-size: 0.6rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.5rem;
+                margin-bottom: 1rem;
+            }
         }
         
         .skill-bar {
             display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.8rem;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            
+            @media (max-width: 768px) {
+                padding: 0.8rem;
+                margin-bottom: 1.2rem;
+            }
+            
+            @media (max-width: 480px) {
+                padding: 0.6rem;
+                margin-bottom: 1rem;
+            }
+            
+            &:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(0, 255, 255, 0.3);
+                transform: translateX(5px);
+            }
+            
+            .skill-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.5rem;
+            }
             
             .skill-name {
                 font-size: 0.5rem;
                 color: #fff;
-                min-width: 150px;
-                
-                @media (max-width: 1024px) {
-                    min-width: 130px;
-                }
+                font-weight: bold;
                 
                 @media (max-width: 768px) {
                     font-size: 0.4rem;
-                    min-width: 100px;
                 }
                 
                 @media (max-width: 480px) {
                     font-size: 0.35rem;
-                    min-width: 80px;
-                }
-            }
-            
-            .skill-progress {
-                flex: 1;
-                height: 8px;
-                background: rgba(255, 255, 255, 0.1);
-                border-radius: 4px;
-                overflow: hidden;
-                position: relative;
-                
-                .skill-fill {
-                    height: 100%;
-                    background: linear-gradient(90deg, #ff0040, #00ffff);
-                    border-radius: 4px;
-                    animation: skill-fill 2s ease-out;
-                    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
                 }
             }
             
             .skill-level {
-                font-size: 0.4rem;
+                font-size: 0.45rem;
                 color: #00ffff;
-                min-width: 40px;
-                text-align: right;
+                text-shadow: 0 0 5px rgba(0, 255, 255, 0.6);
                 
                 @media (max-width: 768px) {
+                    font-size: 0.4rem;
+                }
+                
+                @media (max-width: 480px) {
                     font-size: 0.35rem;
+                }
+            }
+            
+            .skill-progress {
+                width: 100%;
+                height: 12px;
+                background: rgba(0, 0, 0, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 6px;
+                overflow: hidden;
+                position: relative;
+                
+                @media (max-width: 768px) {
+                    height: 10px;
+                }
+                
+                @media (max-width: 480px) {
+                    height: 8px;
+                }
+                
+                .skill-fill {
+                    height: 100%;
+                    background: linear-gradient(90deg, 
+                        #ff0040 0%, 
+                        #ff4080 25%, 
+                        #8040ff 50%, 
+                        #4080ff 75%, 
+                        #00ffff 100%
+                    );
+                    border-radius: 5px;
+                    animation: skill-fill 2s ease-out;
+                    box-shadow: 
+                        0 0 10px rgba(0, 255, 255, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                    position: relative;
+                    
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, 
+                            transparent, 
+                            rgba(255, 255, 255, 0.4), 
+                            transparent
+                        );
+                        animation: skill-shine 3s ease-in-out infinite;
+                    }
                 }
             }
         }
@@ -698,53 +826,149 @@
     0% { width: 0% !important; }
 }
 
+@keyframes skill-shine {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
 // Contenu Expérience
 .experience-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    
+    h3 {
+        font-size: 1rem;
+        color: #00ffff;
+        text-align: center;
+        margin-bottom: 2rem;
+        text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        
+        @media (max-width: 768px) {
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+    }
+    
+    .experiences-grid {
+        display: grid;
+        gap: 2rem;
+        
+        @media (max-width: 768px) {
+            gap: 1.5rem;
+        }
+    }
+    
     .experience-item {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(0, 255, 255, 0.2);
-        border-radius: 8px;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
+        background: rgba(0, 0, 0, 0.4);
+        border: 2px solid rgba(255, 0, 64, 0.3);
+        border-radius: 12px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        
+        @media (max-width: 768px) {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 480px) {
+            padding: 1rem;
+        }
+        
+        &:hover {
+            border-color: rgba(255, 0, 64, 0.6);
+            box-shadow: 0 0 25px rgba(255, 0, 64, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        // Effet de fond animé
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 0, 64, 0.1), 
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+        
+        &:hover::before {
+            left: 100%;
+        }
         
         .exp-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
             
             @media (max-width: 768px) {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 0.3rem;
+                gap: 0.5rem;
             }
             
             .exp-period {
-                font-size: 0.5rem;
-                color: #ff0040;
+                background: linear-gradient(45deg, #ff0040, #ff4080);
+                color: #fff;
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-size: 0.45rem;
                 font-weight: bold;
+                text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+                box-shadow: 0 0 10px rgba(255, 0, 64, 0.4);
                 
                 @media (max-width: 768px) {
                     font-size: 0.4rem;
+                    padding: 0.4rem 0.8rem;
+                }
+                
+                @media (max-width: 480px) {
+                    font-size: 0.35rem;
+                    padding: 0.3rem 0.6rem;
                 }
             }
             
             .exp-company {
-                font-size: 0.5rem;
+                font-size: 0.6rem;
                 color: #00ffff;
+                text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+                text-align: right;
                 
                 @media (max-width: 768px) {
+                    font-size: 0.5rem;
+                    text-align: left;
+                }
+                
+                @media (max-width: 480px) {
                     font-size: 0.4rem;
                 }
             }
         }
         
         .exp-role {
-            font-size: 0.6rem;
+            font-size: 0.7rem;
             color: #fff;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
             
             @media (max-width: 768px) {
+                font-size: 0.6rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            @media (max-width: 480px) {
                 font-size: 0.5rem;
             }
         }
@@ -752,46 +976,104 @@
         .exp-description {
             font-size: 0.5rem;
             color: #ccc;
-            line-height: 1.5;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
             
             @media (max-width: 768px) {
+                font-size: 0.45rem;
+                line-height: 1.5;
+            }
+            
+            @media (max-width: 480px) {
                 font-size: 0.4rem;
             }
         }
     }
     
     .education-section {
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 2px solid rgba(255, 255, 255, 0.1);
+        margin-top: 3rem;
+        
+        h3 {
+            font-size: 0.9rem;
+            color: #00ffff;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            
+            @media (max-width: 768px) {
+                font-size: 0.7rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        .education-grid {
+            display: grid;
+            gap: 1.5rem;
+            
+            @media (max-width: 768px) {
+                gap: 1rem;
+            }
+        }
         
         .education-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
             display: flex;
-            gap: 1rem;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
             
             @media (max-width: 768px) {
                 flex-direction: column;
-                gap: 0.3rem;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            
+            @media (max-width: 480px) {
+                padding: 0.8rem;
+            }
+            
+            &:hover {
+                border-color: rgba(0, 255, 255, 0.5);
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+                transform: translateX(5px);
             }
             
             .edu-period {
-                font-size: 0.5rem;
-                color: #ff0040;
-                min-width: 100px;
+                background: linear-gradient(45deg, #00ffff, #4080ff);
+                color: #000;
+                padding: 0.4rem 0.8rem;
+                border-radius: 15px;
+                font-size: 0.4rem;
+                font-weight: bold;
+                min-width: 80px;
+                text-align: center;
+                box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
                 
                 @media (max-width: 768px) {
-                    font-size: 0.4rem;
+                    font-size: 0.35rem;
+                    padding: 0.3rem 0.6rem;
+                    min-width: auto;
                 }
             }
             
             .edu-school {
                 font-size: 0.5rem;
-                color: #ccc;
+                color: #fff;
+                flex: 1;
                 
                 @media (max-width: 768px) {
                     font-size: 0.4rem;
+                }
+                
+                @media (max-width: 480px) {
+                    font-size: 0.35rem;
                 }
             }
         }

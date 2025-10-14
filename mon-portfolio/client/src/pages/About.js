@@ -216,12 +216,6 @@ const About = () => {
                     >
                         PROJETS
                     </button>
-                    <button 
-                        className={`tab-button ${selectedTab === 'contact' ? 'active' : ''}`}
-                        onClick={() => handleTabChange('contact')}
-                    >
-                        CONTACT
-                    </button>
                 </div>
 
                 {/* Contenu des tabs */}
@@ -233,14 +227,16 @@ const About = () => {
                                 <h4>🎨 Création & Design</h4>
                                 {skills.creation.map((skill, index) => (
                                     <div key={index} className="skill-bar">
-                                        <span className="skill-name">{skill.name}</span>
+                                        <div className="skill-header">
+                                            <span className="skill-name">{skill.name}</span>
+                                            <span className="skill-level">{skill.level}%</span>
+                                        </div>
                                         <div className="skill-progress">
                                             <div 
                                                 className="skill-fill" 
                                                 style={{ width: `${skill.level}%` }}
                                             ></div>
                                         </div>
-                                        <span className="skill-level">{skill.level}%</span>
                                     </div>
                                 ))}
                             </div>
@@ -249,14 +245,16 @@ const About = () => {
                                 <h4>💻 Web & Digital</h4>
                                 {skills.web.map((skill, index) => (
                                     <div key={index} className="skill-bar">
-                                        <span className="skill-name">{skill.name}</span>
+                                        <div className="skill-header">
+                                            <span className="skill-name">{skill.name}</span>
+                                            <span className="skill-level">{skill.level}%</span>
+                                        </div>
                                         <div className="skill-progress">
                                             <div 
                                                 className="skill-fill" 
                                                 style={{ width: `${skill.level}%` }}
                                             ></div>
                                         </div>
-                                        <span className="skill-level">{skill.level}%</span>
                                     </div>
                                 ))}
                             </div>
@@ -265,14 +263,16 @@ const About = () => {
                                 <h4>⚡ Outils principaux</h4>
                                 {skills.tools.map((skill, index) => (
                                     <div key={index} className="skill-bar">
-                                        <span className="skill-name">{skill.name}</span>
+                                        <div className="skill-header">
+                                            <span className="skill-name">{skill.name}</span>
+                                            <span className="skill-level">{skill.level}%</span>
+                                        </div>
                                         <div className="skill-progress">
                                             <div 
                                                 className="skill-fill" 
                                                 style={{ width: `${skill.level}%` }}
                                             ></div>
                                         </div>
-                                        <span className="skill-level">{skill.level}%</span>
                                     </div>
                                 ))}
                             </div>
@@ -281,14 +281,16 @@ const About = () => {
                                 <h4>💬 Soft Skills</h4>
                                 {skills.soft.map((skill, index) => (
                                     <div key={index} className="skill-bar">
-                                        <span className="skill-name">{skill.name}</span>
+                                        <div className="skill-header">
+                                            <span className="skill-name">{skill.name}</span>
+                                            <span className="skill-level">{skill.level}%</span>
+                                        </div>
                                         <div className="skill-progress">
                                             <div 
                                                 className="skill-fill" 
                                                 style={{ width: `${skill.level}%` }}
                                             ></div>
                                         </div>
-                                        <span className="skill-level">{skill.level}%</span>
                                     </div>
                                 ))}
                             </div>
@@ -298,34 +300,38 @@ const About = () => {
                     {selectedTab === 'experience' && (
                         <div className="experience-content">
                             <h3>🚀 Expériences</h3>
-                            {experiences.map((exp, index) => (
-                                <div key={index} className="experience-item">
-                                    <div className="exp-header">
-                                        <span className="exp-period">{exp.period}</span>
-                                        <span className="exp-company">{exp.company}</span>
+                            <div className="experiences-grid">
+                                {experiences.map((exp, index) => (
+                                    <div key={index} className="experience-item">
+                                        <div className="exp-header">
+                                            <span className="exp-period">{exp.period}</span>
+                                            <span className="exp-company">{exp.company}</span>
+                                        </div>
+                                        <div className="exp-role">{exp.role}</div>
+                                        <div className="exp-description">{exp.description}</div>
                                     </div>
-                                    <div className="exp-role">{exp.role}</div>
-                                    <div className="exp-description">{exp.description}</div>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
                             
                             <div className="education-section">
                                 <h3>🎓 Parcours Scolaire</h3>
-                                <div className="education-item">
-                                    <span className="edu-period">2023–2026</span>
-                                    <span className="edu-school">Digital Campus — Master Direction Artistique</span>
-                                </div>
-                                <div className="education-item">
-                                    <span className="edu-period">2021–2022</span>
-                                    <span className="edu-school">O'Clock — Titre RNCP Développeur Web & Mobile</span>
-                                </div>
-                                <div className="education-item">
-                                    <span className="edu-period">2020–2021</span>
-                                    <span className="edu-school">BPJEPS Tous Publics — Animation et coordination</span>
-                                </div>
-                                <div className="education-item">
-                                    <span className="edu-period">2016–2020</span>
-                                    <span className="edu-school">École de Maistrance (Marine Nationale)</span>
+                                <div className="education-grid">
+                                    <div className="education-item">
+                                        <span className="edu-period">2023–2026</span>
+                                        <span className="edu-school">Digital Campus — Master Direction Artistique</span>
+                                    </div>
+                                    <div className="education-item">
+                                        <span className="edu-period">2021–2022</span>
+                                        <span className="edu-school">O'Clock — Titre RNCP Développeur Web & Mobile</span>
+                                    </div>
+                                    <div className="education-item">
+                                        <span className="edu-period">2020–2021</span>
+                                        <span className="edu-school">BPJEPS Tous Publics — Animation et coordination</span>
+                                    </div>
+                                    <div className="education-item">
+                                        <span className="edu-period">2016–2020</span>
+                                        <span className="edu-school">École de Maistrance (Marine Nationale)</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -344,75 +350,6 @@ const About = () => {
                         </div>
                     )}
 
-                    {selectedTab === 'contact' && (
-                        <div className="contact-content">
-                            <h3>📱 Contact & Réseaux</h3>
-                            <div className="contact-grid">
-                                <div className="contact-item">
-                                    <span className="contact-icon">📧</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">Email</span>
-                                        <a href="mailto:da.quentin.savigny@gmail.com" className="contact-value">
-                                            da.quentin.savigny@gmail.com
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="contact-item">
-                                    <span className="contact-icon">🌐</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">Portfolio</span>
-                                        <span className="contact-value">quentin-savigny.com</span>
-                                    </div>
-                                </div>
-                                <div className="contact-item">
-                                    <span className="contact-icon">📸</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">Instagram</span>
-                                        <a href="https://www.instagram.com/qntn.exe/" target="_blank" rel="noopener noreferrer" className="contact-value">
-                                            @qntn.exe
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="contact-item">
-                                    <span className="contact-icon">💼</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">LinkedIn</span>
-                                        <a href="https://www.linkedin.com/in/savigny-quentin/" target="_blank" rel="noopener noreferrer" className="contact-value">
-                                            linkedin.com/in/savigny-quentin
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="contact-item">
-                                    <span className="contact-icon">📞</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">Téléphone</span>
-                                        <a href="tel:+33671638306" className="contact-value">
-                                            06 71 63 83 06
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="contact-item">
-                                    <span className="contact-icon">📍</span>
-                                    <div className="contact-info">
-                                        <span className="contact-label">Localisation</span>
-                                        <span className="contact-value">Paris, France</span>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div className="availability-section">
-                                <h4>🚀 Disponibilité</h4>
-                                <div className="availability-status">
-                                    <span className="status-indicator online"></span>
-                                    <span className="status-text">Disponible pour nouveaux projets</span>
-                                </div>
-                                <p className="availability-description">
-                                    Ouvert aux collaborations créatives, missions freelance et projets innovants. 
-                                    N'hésitez pas à me contacter pour discuter de vos besoins !
-                                </p>
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './Portfolio.scss';
 
@@ -8,6 +8,7 @@ const Portfolio = () => {
     const [selectedArena, setSelectedArena] = useState(null);
     const [imageKey, setImageKey] = useState(0); // Pour forcer la re-animation
     const [filter, setFilter] = useState('all');
+    const [currentIndex, setCurrentIndex] = useState(0);
 
     // Récupération du filtre depuis l'URL
     useEffect(() => {
@@ -17,6 +18,7 @@ const Portfolio = () => {
             setFilter(filterParam);
         }
     }, [location]);
+
 
     // Données des projets (arènes)
     const projects = [
@@ -224,23 +226,137 @@ const Portfolio = () => {
     const filteredProjects = projects;
 
     // Son d'arcade
-    const playArcadeSound = (frequency = 440, duration = 0.1) => {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const oscillator = audioContext.createOscillator();
-        const gainNode = audioContext.createGain();
+    const playArcadeSound = useCallback((frequency = 440, duration = 0.1) => {
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+            oscillator.type = 'square';
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        } catch (error) {
+            console.log('Audio context not available');
+        }
+    }, []);
+
+    // Fonction pour faire défiler vers l'élément en focus
+    const scrollToFocusedElement = useCallback((index) => {
+        const arenaGrid = document.querySelector('.arena-grid');
+        const focusedElement = document.querySelector(`.arena-slot:nth-child(${index + 1})`);
         
-        oscillator.connect(gainNode);
-        gainNode.connect(audioContext.destination);
+        if (arenaGrid && focusedElement) {
+            const gridRect = arenaGrid.getBoundingClientRect();
+            const elementRect = focusedElement.getBoundingClientRect();
+            
+            // Marge de sécurité pour considérer qu'un élément est visible
+            const margin = 50;
+            
+            // Calculer si l'élément est visible horizontalement (grille horizontale)
+            const isVisibleHorizontally = (
+                elementRect.left >= (gridRect.left + margin) &&
+                elementRect.right <= (gridRect.right - margin)
+            );
+            
+            if (!isVisibleHorizontally) {
+                // Calculer la position de scroll nécessaire
+                const elementCenter = elementRect.left + elementRect.width / 2;
+                const gridCenter = gridRect.left + gridRect.width / 2;
+                const scrollOffset = elementCenter - gridCenter;
+                
+                arenaGrid.scrollBy({
+                    left: scrollOffset,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    }, []);
+
+    // Fonction de sélection d'arène
+    const handleArenaSelect = useCallback((project) => {
+        // Si c'est la même image, on force quand même l'animation
+        if (selectedArena?.id === project.id) {
+            setImageKey(prev => prev + 1); // Force la re-animation
+        }
+        setSelectedArena(project);
+        setImageKey(prev => prev + 1); // Nouvelle animation à chaque changement
         
-        oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
-        oscillator.type = 'square';
+        // Mettre à jour l'index courant
+        const projectIndex = filteredProjects.findIndex(p => p.id === project.id);
+        if (projectIndex !== -1) {
+            setCurrentIndex(projectIndex);
+            // S'assurer que l'élément sélectionné est visible
+            setTimeout(() => {
+                scrollToFocusedElement(projectIndex);
+            }, 50);
+        }
         
-        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+        playArcadeSound(800, 0.2);
+    }, [selectedArena?.id, filteredProjects, playArcadeSound, scrollToFocusedElement]);
+
+    // Fonction de navigation
+    const navigateProjects = useCallback((direction) => {
+        const newIndex = currentIndex + direction;
         
-        oscillator.start(audioContext.currentTime);
-        oscillator.stop(audioContext.currentTime + duration);
-    };
+        if (newIndex >= 0 && newIndex < filteredProjects.length) {
+            setCurrentIndex(newIndex);
+            playArcadeSound(600, 0.1);
+            
+            // Faire défiler vers l'élément après un petit délai pour laisser le temps au DOM de se mettre à jour
+            setTimeout(() => {
+                scrollToFocusedElement(newIndex);
+            }, 50);
+        }
+    }, [currentIndex, filteredProjects.length, playArcadeSound, scrollToFocusedElement]);
+
+    // Navigation par clavier
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            // Éviter la navigation si on est dans un input
+            if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+                return;
+            }
+
+            switch (event.key) {
+                case 'ArrowLeft':
+                    event.preventDefault();
+                    navigateProjects(-1);
+                    break;
+                case 'ArrowRight':
+                    event.preventDefault();
+                    navigateProjects(1);
+                    break;
+                case 'ArrowUp':
+                    event.preventDefault();
+                    navigateProjects(-6); // Une ligne vers le haut (6 colonnes par ligne)
+                    break;
+                case 'ArrowDown':
+                    event.preventDefault();
+                    navigateProjects(6); // Une ligne vers le bas
+                    break;
+                case 'Enter':
+                case ' ':
+                    event.preventDefault();
+                    if (filteredProjects[currentIndex]) {
+                        handleArenaSelect(filteredProjects[currentIndex]);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [currentIndex, navigateProjects, handleArenaSelect]);
 
     const handleArenaHover = () => {
         playArcadeSound(700, 0.1);
@@ -261,16 +377,6 @@ const Portfolio = () => {
                 e.currentTarget.classList.remove('touching');
             }
         }, 150);
-    };
-
-    const handleArenaSelect = (project) => {
-        // Si c'est la même image, on force quand même l'animation
-        if (selectedArena?.id === project.id) {
-            setImageKey(prev => prev + 1); // Force la re-animation
-        }
-        setSelectedArena(project);
-        setImageKey(prev => prev + 1); // Nouvelle animation à chaque changement
-        playArcadeSound(800, 0.2);
     };
 
     const getDifficultyColor = (difficulty) => {
@@ -314,7 +420,11 @@ const Portfolio = () => {
                     <div className="invitation-content">
                         <div className="invitation-icon">🎮</div>
                         <h2 className="invitation-title">SELECT YOUR PROJECT</h2>
-                        <p className="invitation-subtitle">Cliquez sur un projet ci-dessous pour l'afficher</p>
+                        <p className="invitation-subtitle">Utilisez les flèches directionnelles pour naviguer</p>
+                        <p className="invitation-controls">
+                            <span className="control-key">←→↑↓</span> Naviguer • 
+                            <span className="control-key">ENTRÉE</span> Sélectionner
+                        </p>
                         <div className="invitation-arrow">↓</div>
                     </div>
                 </div>
@@ -322,11 +432,18 @@ const Portfolio = () => {
             
             {/* Grille des arènes */}
             <div className="arena-grid">
-                {filteredProjects.map((project) => (
+                {filteredProjects.map((project, index) => (
                     <div 
                         key={project.id}
-                        className={`arena-slot ${selectedArena?.id === project.id ? 'selected' : ''}`}
-                        onMouseEnter={handleArenaHover}
+                        className={`arena-slot ${selectedArena?.id === project.id ? 'selected' : ''} ${index === currentIndex ? 'focused' : ''}`}
+                        onMouseEnter={() => {
+                            setCurrentIndex(index);
+                            handleArenaHover();
+                            // Synchroniser le scroll si nécessaire
+                            setTimeout(() => {
+                                scrollToFocusedElement(index);
+                            }, 50);
+                        }}
                         onTouchStart={handleTouchStart}
                         onTouchEnd={handleTouchEnd}
                         onClick={() => handleArenaSelect(project)}

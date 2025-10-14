@@ -193,7 +193,11 @@
         overflow-y: auto;
         overflow-x: hidden;
         align-items: flex-start;
-        padding-top: 4rem;
+        padding: 6rem 2rem 4rem 2rem; // Plus de marge sur les côtés et en haut
+    }
+    
+    @media (max-width: 480px) {
+        padding: 6rem 1.5rem 4rem 1.5rem; // Marge adaptée pour petit mobile
     }
     
     // Effet CRT principal
@@ -237,22 +241,23 @@
     
     @media (max-width: 1024px) {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 1rem;
+        gap: 2rem;
+        padding: 0; // Pas de padding interne car on a déjà le padding du container
         height: auto;
         margin-top: 0;
-        margin-bottom: 2rem;
+        margin-bottom: 3rem;
     }
     
     @media (max-width: 768px) {
-        padding: 0.5rem;
-        gap: 1rem;
-        margin-bottom: 1rem;
+        padding: 0; // Pas de padding interne
+        gap: 2.5rem; // Plus d'espacement entre les sections
+        margin-bottom: 2rem;
     }
     
     @media (max-width: 480px) {
-        padding: 0.3rem;
-        gap: 0.8rem;
+        padding: 0; // Pas de padding interne
+        gap: 3rem; // Encore plus d'espacement
+        margin-bottom: 3rem;
     }
 }
 
@@ -263,6 +268,15 @@
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+    margin-bottom: 1rem;
+    
+    @media (max-width: 768px) {
+        margin-bottom: 2rem; // Plus d'espacement en bas sur mobile
+    }
+    
+    @media (max-width: 480px) {
+        margin-bottom: 2.5rem; // Encore plus d'espacement
+    }
     height: fit-content;
     
     @media (max-width: 768px) {
@@ -326,12 +340,12 @@
         
         @media (max-width: 768px) {
             padding: 0.8rem;
-            min-height: 80px;
+            min-height: 60px; // Réduire la hauteur sur mobile
         }
         
         @media (max-width: 480px) {
             padding: 0.6rem;
-            min-height: 60px;
+            min-height: 50px; // Encore plus compact
         }
         
         .terminal-text {
@@ -366,11 +380,26 @@
 
 // Formulaire de contact
 .contact-form-container {
+    .contact-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 0 1rem; // Ajouter du padding horizontal
+        
+        @media (max-width: 768px) {
+            margin-bottom: 2.5rem; // Plus d'espacement sur mobile
+            padding: 0 0.5rem;
+        }
+        
+        @media (max-width: 480px) {
+            margin-bottom: 3rem; // Encore plus d'espacement
+            padding: 0;
+        }
+    }
+    
     .contact-title {
         font-size: 1.2rem;
         color: #00ffff;
-        text-align: center;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
         text-shadow: 
             0 0 10px rgba(0, 255, 255, 0.8),
             0 0 20px rgba(0, 255, 255, 0.6);
@@ -382,16 +411,53 @@
         
         @media (max-width: 768px) {
             font-size: 0.9rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
         
         @media (max-width: 480px) {
             font-size: 0.8rem;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
         }
         
         @media (max-width: 360px) {
             font-size: 0.7rem;
+        }
+    }
+    
+    .contact-subtitle {
+        font-size: 0.6rem;
+        color: #ccc;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        
+        @media (max-width: 768px) {
+            font-size: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (max-width: 480px) {
+            font-size: 0.45rem;
+            margin-bottom: 0.6rem;
+        }
+    }
+    
+    .contact-benefits {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        
+        @media (max-width: 768px) {
+            display: none; // Masquer sur mobile pour réduire l'encombrement
+        }
+        
+        .benefit {
+            font-size: 0.5rem;
+            color: #00ff64;
+            background: rgba(0, 255, 100, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 100, 0.3);
         }
     }
 }
@@ -414,6 +480,14 @@
     .form-group {
         margin-bottom: 1rem;
         
+        @media (max-width: 768px) {
+            margin-bottom: 1.5rem; // Plus d'espacement sur mobile
+        }
+        
+        @media (max-width: 480px) {
+            margin-bottom: 2.5rem; // Encore plus d'espacement sur petit mobile
+        }
+        
         label {
             display: block;
             font-size: 0.6rem;
@@ -429,6 +503,23 @@
             @media (max-width: 480px) {
                 font-size: 0.45rem;
                 margin-bottom: 0.3rem;
+            }
+            
+            .required {
+                color: #ff0040;
+                margin-left: 0.2rem;
+            }
+        }
+        
+        .field-help {
+            display: block;
+            font-size: 0.4rem;
+            color: #888;
+            margin-top: 0.3rem;
+            font-style: italic;
+            
+            @media (max-width: 768px) {
+                display: none; // Masquer les textes d'aide sur mobile pour simplifier
             }
         }
         
@@ -446,14 +537,17 @@
             transition: all 0.3s ease;
             
             @media (max-width: 768px) {
-                padding: 0.6rem;
-                font-size: 0.45rem;
+                padding: 1rem; // Plus de padding sur mobile
+                font-size: 0.5rem; // Taille plus lisible
+                border-radius: 6px;
+                min-height: 48px; // Taille tactile recommandée
             }
             
             @media (max-width: 480px) {
-                padding: 0.5rem;
-                font-size: 0.4rem;
-                border-radius: 3px;
+                padding: 1.2rem; // Encore plus de padding
+                font-size: 0.5rem; // Garder une taille lisible
+                border-radius: 8px;
+                min-height: 52px; // Plus grand pour le tactile
             }
             
             &::placeholder {
@@ -475,13 +569,14 @@
         textarea {
             resize: vertical;
             min-height: 120px;
+            line-height: 1.5;
             
             @media (max-width: 768px) {
-                min-height: 100px;
+                min-height: 140px; // Plus grand sur mobile
             }
             
             @media (max-width: 480px) {
-                min-height: 80px;
+                min-height: 160px; // Encore plus grand sur petit mobile
             }
         }
         
@@ -507,17 +602,32 @@
         cursor: pointer;
         transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(0, 255, 100, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
         
         @media (max-width: 768px) {
-            padding: 0.8rem 1.5rem;
-            font-size: 0.5rem;
-            border-radius: 6px;
+            padding: 1.2rem 2rem;
+            font-size: 0.55rem;
+            border-radius: 8px;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            min-height: 56px; // Taille tactile optimale
         }
         
         @media (max-width: 480px) {
-            padding: 0.7rem 1.2rem;
-            font-size: 0.45rem;
-            border-radius: 4px;
+            padding: 1.4rem 2rem;
+            font-size: 0.5rem;
+            border-radius: 10px;
+            gap: 0.5rem;
+            margin-top: 2.5rem;
+            min-height: 60px; // Encore plus grand pour le tactile
+        }
+        
+        .btn-icon {
+            font-size: 1em;
         }
         
         &:hover:not(:disabled) {
@@ -534,6 +644,26 @@
             opacity: 0.6;
             cursor: not-allowed;
             animation: pulse 1s infinite;
+        }
+    }
+    
+    .form-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        
+        .privacy-note {
+            font-size: 0.4rem;
+            color: #888;
+            margin: 0;
+            line-height: 1.5;
+            
+            @media (max-width: 768px) {
+                font-size: 0.35rem;
+            }
+            
+            @media (max-width: 480px) {
+                font-size: 0.3rem;
+            }
         }
     }
     

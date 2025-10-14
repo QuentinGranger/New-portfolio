@@ -78,10 +78,13 @@
     @media (max-width: 768px) {
         overflow-y: auto;
         overflow-x: hidden;
-        padding: 0;
         justify-content: flex-start;
-        padding-top: 4rem;
+        padding: 6rem 2rem 4rem 2rem; // Mêmes marges que Contact
         min-height: 100vh;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 6rem 1.5rem 4rem 1.5rem; // Marge adaptée pour petit mobile
     }
     
     // Effet CRT amélioré intégré
@@ -781,16 +784,20 @@
     }
     
     @media (max-width: 768px) {
-        max-width: 400px;
+        max-width: 100%; // Utiliser toute la largeur disponible
         padding: 1.5rem;
         border-radius: 10px;
         margin-bottom: 0;
+        margin-left: 0;
+        margin-right: 0;
     }
     
     @media (max-width: 480px) {
-        max-width: 350px;
+        max-width: 100%; // Utiliser toute la largeur disponible
         padding: 1rem;
         margin-bottom: 0;
+        margin-left: 0;
+        margin-right: 0;
     }
 }
 
@@ -918,6 +925,17 @@
     align-items: center;
     border-top: 2px solid #00ffff;
     padding-top: 1rem;
+    gap: 1rem; // Espacement entre les éléments
+    
+    @media (max-width: 768px) {
+        flex-direction: column; // Empiler verticalement sur mobile
+        gap: 1.5rem;
+        align-items: stretch; // Étirer les éléments sur toute la largeur
+    }
+    
+    @media (max-width: 480px) {
+        gap: 1.2rem;
+    }
     
     .style-badge {
         background: linear-gradient(45deg, #ff0080, #8a2be2);
@@ -928,6 +946,12 @@
         font-weight: bold;
         text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
         box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+        text-align: center; // Centrer le texte
+        
+        @media (max-width: 768px) {
+            align-self: center; // Centrer le badge sur mobile
+            max-width: fit-content;
+        }
     }
     
     .continue-btn {
@@ -942,6 +966,21 @@
         cursor: pointer;
         transition: all 0.3s ease;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        width: 100%; // Prendre toute la largeur disponible
+        max-width: 100%; // Ne pas dépasser du container
+        box-sizing: border-box; // Inclure padding et border dans la largeur
+        
+        @media (max-width: 768px) {
+            padding: 1rem 1rem; // Réduire le padding horizontal sur mobile
+            font-size: 0.6rem;
+            margin: 0; // Supprimer toute marge
+        }
+        
+        @media (max-width: 480px) {
+            padding: 1.2rem 0.8rem; // Encore moins de padding horizontal
+            font-size: 0.55rem;
+            border-radius: 6px;
+        }
         
         &:hover {
             transform: translateY(-2px);
@@ -1001,6 +1040,11 @@
     max-width: 1200px;
     width: 90%;
     animation: menu-entrance 1s ease-out;
+    
+    @media (max-width: 768px) {
+        width: 100%; // Utiliser toute la largeur disponible avec les marges du container
+        padding: 0; // Pas de padding interne
+    }
 }
 
 @keyframes menu-entrance {
@@ -1021,6 +1065,18 @@
     margin-bottom: 3rem;
     letter-spacing: 0.2em;
     animation: title-glow 2s ease-in-out infinite alternate;
+    
+    @media (max-width: 768px) {
+        font-size: 2rem;
+        margin-bottom: 2.5rem; // Plus d'espacement sur mobile
+        letter-spacing: 0.1em;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.5rem;
+        margin-bottom: 3rem; // Encore plus d'espacement
+        letter-spacing: 0.05em;
+    }
 }
 
 @keyframes title-glow {
@@ -1037,6 +1093,17 @@
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
     margin-bottom: 3rem;
+    
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr; // Une seule colonne sur mobile
+        gap: 2.5rem; // Plus d'espacement entre les items
+        margin-bottom: 2rem;
+    }
+    
+    @media (max-width: 480px) {
+        gap: 3rem; // Encore plus d'espacement
+        margin-bottom: 3rem;
+    }
 }
 
 .menu-item {
@@ -1048,6 +1115,16 @@
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    
+    @media (max-width: 768px) {
+        padding: 2.5rem 1.5rem; // Plus de padding sur mobile
+        border-radius: 8px;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 3rem 2rem; // Encore plus de padding
+        border-radius: 10px;
+    }
     
     &::before {
         content: '';
