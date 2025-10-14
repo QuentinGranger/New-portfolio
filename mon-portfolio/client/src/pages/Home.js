@@ -76,36 +76,36 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* Background vidéo ou gradient selon device */}
-            {!isMobile ? (
-                <video 
-                    className="background-video"
-                    autoPlay 
-                    loop 
-                    muted 
-                    playsInline
-                    onLoadStart={() => console.log('Vidéo: Début du chargement')}
-                    onCanPlay={() => console.log('Vidéo: Prête à jouer')}
-                    onError={(e) => {
-                        console.error('Erreur vidéo:', e);
-                        e.target.style.display = 'none';
-                    }}
-                >
-                    <source src="/img/synthwave-background.mp4" type="video/mp4" />
-                    <source src="/img/synthwave-background.webm" type="video/webm" />
-                </video>
-            ) : (
-                // Background statique pour mobile
-                <div className="mobile-background" style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    background: 'linear-gradient(45deg, #1a0033 0%, #330066 50%, #1a0033 100%)',
-                    zIndex: -2
-                }}></div>
-            )}
+            {/* Background vidéo MP4 compatible mobile */}
+            <video 
+                className="background-video"
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                onLoadStart={() => console.log('Vidéo: Début du chargement')}
+                onCanPlay={() => console.log('Vidéo: Prête à jouer')}
+                onError={(e) => {
+                    console.error('Erreur vidéo:', e);
+                    // Fallback vers gradient en cas d'erreur
+                    e.target.style.display = 'none';
+                    const fallback = document.createElement('div');
+                    fallback.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(45deg, #1a0033 0%, #330066 50%, #1a0033 100%);
+                        z-index: -2;
+                    `;
+                    e.target.parentNode.appendChild(fallback);
+                }}
+            >
+                <source src="/img/synthwave-background.mp4" type="video/mp4" />
+                {/* Fallback WebM pour navigateurs qui le préfèrent */}
+                <source src="/img/synthwave-background.webm" type="video/webm" />
+            </video>
             
             {/* Overlay pour assombrir légèrement la vidéo */}
             <div className="video-overlay"></div>
