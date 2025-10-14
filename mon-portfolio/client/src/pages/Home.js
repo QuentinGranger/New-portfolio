@@ -83,17 +83,35 @@ const Home = () => {
                 loop 
                 muted 
                 playsInline
-                onLoadStart={() => console.log('Vidéo: Début du chargement')}
-                onCanPlay={() => console.log('Vidéo: Prête à jouer')}
+                style={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    zIndex: -2
+                }}
+                onLoadStart={() => {
+                    console.log('Vidéo: Début du chargement');
+                }}
+                onCanPlay={() => {
+                    console.log('Vidéo: Prête à jouer');
+                }}
+                onLoadedData={() => {
+                    console.log('Vidéo: Données chargées');
+                }}
+                onPlay={() => {
+                    console.log('Vidéo: Lecture démarrée');
+                }}
                 onError={(e) => {
                     console.error('Erreur vidéo:', e);
-                    // Masquer la vidéo en cas d'erreur, le background général sera visible
-                    e.target.style.display = 'none';
+                    console.error('Erreur détaillée:', e.target.error);
                 }}
             >
                 <source src="/img/synthwave-background.mp4" type="video/mp4" />
-                {/* Fallback WebM pour navigateurs qui le préfèrent */}
                 <source src="/img/synthwave-background.webm" type="video/webm" />
+                Votre navigateur ne supporte pas la vidéo HTML5.
             </video>
             
             {/* Overlay pour assombrir légèrement la vidéo */}
