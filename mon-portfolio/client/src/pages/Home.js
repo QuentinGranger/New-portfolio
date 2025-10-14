@@ -8,6 +8,7 @@ const Home = () => {
     const [credits, setCredits] = useState(0);
     const [konamiSequence, setKonamiSequence] = useState([]);
     const [isMobile, setIsMobile] = useState(false);
+    const [videoLoaded, setVideoLoaded] = useState(false);
     
     // Détection mobile
     useEffect(() => {
@@ -76,13 +77,13 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* SEULEMENT LA VIDÉO SYNTHWAVE - RIEN D'AUTRE */}
+            {/* VIDÉO SYNTHWAVE OPTIMISÉE POUR DESKTOP */}
             <video 
                 autoPlay 
                 loop 
                 muted 
                 playsInline
-                preload="auto"
+                preload="metadata"
                 style={{
                     position: 'fixed',
                     top: 0,
@@ -94,7 +95,8 @@ const Home = () => {
                     opacity: 1
                 }}
                 onLoadStart={() => {
-                    console.log('🎬 Vidéo: Début du chargement');
+                    const format = isMobile ? 'MP4 (Mobile)' : 'WebM (Desktop)';
+                    console.log(`🎬 Vidéo: Début du chargement - Format: ${format}`);
                 }}
                 onCanPlay={() => {
                     console.log('🎬 Vidéo: Prête à jouer');
@@ -119,8 +121,12 @@ const Home = () => {
                     console.log('🎬 Vidéo forcée visible');
                 }}
             >
-                {/* SEULEMENT LE MP4 - PAS DE FALLBACK */}
-                <source src="/img/synthwave-background.mp4" type="video/mp4" />
+                {/* WebM pour desktop (plus léger), MP4 pour mobile */}
+                {!isMobile ? (
+                    <source src="/img/synthwave-background.webm" type="video/webm" />
+                ) : (
+                    <source src="/img/synthwave-background.mp4" type="video/mp4" />
+                )}
             </video>
             
             {/* Overlay sombre pour améliorer le contraste texte/vidéo */}
