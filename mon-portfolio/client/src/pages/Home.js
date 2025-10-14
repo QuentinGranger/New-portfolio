@@ -110,8 +110,13 @@ const Home = () => {
                     console.error('❌ Erreur détaillée:', e.target.error);
                     console.error('❌ Source actuelle:', e.target.currentSrc);
                 }}
-                onLoadedMetadata={() => {
+                onLoadedMetadata={(e) => {
                     console.log('🎬 Métadonnées chargées');
+                    // Forcer la visibilité de la vidéo
+                    e.target.style.display = 'block';
+                    e.target.style.visibility = 'visible';
+                    e.target.style.zIndex = '-1';
+                    console.log('🎬 Vidéo forcée visible');
                 }}
             >
                 <source src="/img/synthwave-background.mp4" type="video/mp4" />

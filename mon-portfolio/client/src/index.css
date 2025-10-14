@@ -16,16 +16,17 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* Background général - dégradé noir sombre vers violet triste */
-  background: linear-gradient(
+  /* Background général temporairement désactivé pour debug vidéo */
+  /* background: linear-gradient(
     135deg,
-    #0a0a0a 0%,     /* Noir très sombre */
-    #1a1a1a 25%,    /* Noir sombre */
-    #2d1b3d 50%,    /* Violet très sombre */
-    #4a2c5a 75%,    /* Violet triste */
-    #3d2a4f 100%    /* Violet sombre final */
+    #0a0a0a 0%,
+    #1a1a1a 25%,
+    #2d1b3d 50%,
+    #4a2c5a 75%,
+    #3d2a4f 100%
   );
-  background-attachment: fixed; /* Le dégradé reste fixe lors du scroll */
+  background-attachment: fixed; */
+  background: #000; /* Noir simple pour debug */
   min-height: 100vh;
 }
 
