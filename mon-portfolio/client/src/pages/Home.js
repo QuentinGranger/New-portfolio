@@ -6,6 +6,8 @@ const Home = () => {
     const navigate = useNavigate();
     const [showPressStart, setShowPressStart] = useState(true);
     const [credits, setCredits] = useState(0);
+    const [visitorCount, setVisitorCount] = useState(0);
+    const [funMessage, setFunMessage] = useState('');
     const [konamiSequence, setKonamiSequence] = useState([]);
     const [isMobile, setIsMobile] = useState(false);
     const [videoLoaded, setVideoLoaded] = useState(false);
@@ -23,6 +25,112 @@ const Home = () => {
     }, []);
     
     const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+    
+    // Messages amusants pour le compteur
+    const funMessages = [
+        "LOADING CREATIVITY...",
+        "PIXELS ASSEMBLED",
+        "COFFEE CONSUMED",
+        "BUGS FIXED",
+        "DREAMS CODED",
+        "MAGIC HAPPENING",
+        "PORTFOLIO VIEWS",
+        "AWESOME MOMENTS",
+        "DIGITAL SOULS",
+        "CREATIVE SPARKS",
+        "DESIGN ITERATIONS",
+        "LATE NIGHT SESSIONS"
+    ];
+    
+    // Génération d'empreinte numérique unique
+    const generateFingerprint = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillText('Fingerprint test', 2, 2);
+        
+        const fingerprint = [
+            navigator.userAgent,
+            navigator.language,
+            screen.width + 'x' + screen.height,
+            screen.colorDepth,
+            new Date().getTimezoneOffset(),
+            navigator.platform,
+            navigator.cookieEnabled,
+            canvas.toDataURL(),
+            navigator.hardwareConcurrency || 'unknown',
+            navigator.deviceMemory || 'unknown'
+        ].join('|');
+        
+        // Hash simple pour créer un ID unique
+        let hash = 0;
+        for (let i = 0; i < fingerprint.length; i++) {
+            const char = fingerprint.charCodeAt(i);
+            hash = ((hash << 5) - hash) + char;
+            hash = hash & hash; // Convert to 32-bit integer
+        }
+        return Math.abs(hash).toString(36);
+    };
+
+    // Initialisation du compteur d'utilisateurs uniques
+    useEffect(() => {
+        const userFingerprint = generateFingerprint();
+        console.log('🔍 Empreinte utilisateur:', userFingerprint);
+        
+        // Récupérer la liste des visiteurs uniques
+        const visitorsData = JSON.parse(localStorage.getItem('portfolio-unique-visitors') || '{}');
+        const { visitors = [], count = 0 } = visitorsData;
+        
+        let newCount = count;
+        let isNewVisitor = false;
+        
+        // Vérifier si c'est un nouvel utilisateur
+        if (!visitors.includes(userFingerprint)) {
+            visitors.push(userFingerprint);
+            newCount = visitors.length;
+            isNewVisitor = true;
+            
+            // Sauvegarder les données mises à jour
+            localStorage.setItem('portfolio-unique-visitors', JSON.stringify({
+                visitors: visitors,
+                count: newCount,
+                lastVisit: new Date().toISOString()
+            }));
+            
+            console.log('🎉 Nouvel utilisateur unique ! Total:', newCount);
+        } else {
+            console.log('👋 Utilisateur de retour ! Total:', newCount);
+        }
+        
+        // Debug: Afficher les statistiques
+        console.log('📊 Statistiques visiteurs:', {
+            totalUnique: newCount,
+            isNewVisitor: isNewVisitor,
+            fingerprint: userFingerprint,
+            totalFingerprints: visitors.length
+        });
+        
+        // Animation du compteur
+        let currentCount = 0;
+        const targetCount = newCount;
+        const randomMessage = isNewVisitor 
+            ? "UNIQUE VISITORS"
+            : "UNIQUE VISITORS";
+        
+        const countInterval = setInterval(() => {
+            currentCount += Math.ceil((targetCount - currentCount) / 10);
+            setVisitorCount(currentCount);
+            
+            if (currentCount >= targetCount) {
+                setVisitorCount(targetCount);
+                setFunMessage(randomMessage);
+                clearInterval(countInterval);
+            }
+        }, 100);
+        
+        return () => clearInterval(countInterval);
+    }, []);
 
     useEffect(() => {
         // Écouter les touches pour le code Konami et navigation
@@ -153,18 +261,26 @@ const Home = () => {
                 <div className="logo-subtitle">ART DIRECTOR EDITION</div>
             </div>
             
-            {/* Insert Coin */}
-            <div className="insert-coin">
-                <span className="blinking-text">INSERT COIN</span>
+            {/* Boutons d'action */}
+            <div className="action-buttons">
+                {/* Bouton téléchargement CV */}
+                <a 
+                    href="/CV-Quentin.pdf" 
+                    download="CV-Quentin-Savigny.pdf"
+                    className="action-button cv-button"
+                >
+                    <span className="button-text">DOWNLOAD CV</span>
+                    <span className="button-hint">CURRICULUM VITAE</span>
+                </a>
+                
+                {/* Bouton Start */}
+                {showPressStart && (
+                    <div className="action-button start-button" onClick={handlePressStart}>
+                        <span className="button-text">PRESS START</span>
+                        <span className="button-hint">ENTER PORTFOLIO</span>
+                    </div>
+                )}
             </div>
-            
-            {/* Press Start */}
-            {showPressStart && (
-                <div className="press-start" onClick={handlePressStart}>
-                    <span className="press-start-text">PRESS START</span>
-                    <span className="press-start-hint">OR PRESS SPACEBAR</span>
-                </div>
-            )}
             
             {/* Footer arcade */}
             <div className="arcade-footer">
@@ -172,7 +288,12 @@ const Home = () => {
                     2025 QUENTIN SAVIGNY. ALL RIGHTS RESERVED.
                 </div>
                 <div className="credits">
-                    CREDITS {credits.toString().padStart(2, '0')}
+                    <div className="credits-counter">
+                        {visitorCount.toString().padStart(4, '0')}
+                    </div>
+                    <div className="credits-label">
+                        {funMessage || 'LOADING...'}
+                    </div>
                 </div>
             </div>
             
