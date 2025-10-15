@@ -8,6 +8,8 @@ const Home = () => {
     const [credits, setCredits] = useState(0);
     const [visitorCount, setVisitorCount] = useState(0);
     const [funMessage, setFunMessage] = useState('');
+    const [videoRef, setVideoRef] = useState(null);
+    const [showMobileHint, setShowMobileHint] = useState(false);
     const [konamiSequence, setKonamiSequence] = useState([]);
     const [isMobile, setIsMobile] = useState(false);
     const [videoLoaded, setVideoLoaded] = useState(false);
@@ -20,6 +22,11 @@ const Home = () => {
         
         checkMobile();
         window.addEventListener('resize', checkMobile);
+        
+        // Afficher l'indicateur mobile après 2 secondes
+        if (window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            setTimeout(() => setShowMobileHint(true), 2000);
+        }
         
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
@@ -132,6 +139,38 @@ const Home = () => {
         return () => clearInterval(countInterval);
     }, []);
 
+    // Fonction pour démarrer la vidéo sur mobile après interaction
+    const startVideoOnInteraction = () => {
+        if (videoRef && isMobile) {
+            videoRef.play().then(() => {
+                console.log('🎬 Vidéo démarrée après interaction utilisateur');
+            }).catch((error) => {
+                console.log('⚠️ Impossible de démarrer la vidéo:', error);
+            });
+        }
+    };
+
+    // Écouter les interactions pour démarrer la vidéo sur mobile
+    useEffect(() => {
+        if (isMobile) {
+            const handleFirstInteraction = () => {
+                startVideoOnInteraction();
+                setShowMobileHint(false); // Masquer l'indicateur
+                // Supprimer les listeners après la première interaction
+                document.removeEventListener('touchstart', handleFirstInteraction);
+                document.removeEventListener('click', handleFirstInteraction);
+            };
+
+            document.addEventListener('touchstart', handleFirstInteraction);
+            document.addEventListener('click', handleFirstInteraction);
+
+            return () => {
+                document.removeEventListener('touchstart', handleFirstInteraction);
+                document.removeEventListener('click', handleFirstInteraction);
+            };
+        }
+    }, [isMobile, videoRef]);
+
     useEffect(() => {
         // Écouter les touches pour le code Konami et navigation
         const handleKeyDown = (event) => {
@@ -185,8 +224,9 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            {/* VIDÉO SYNTHWAVE OPTIMISÉE POUR DESKTOP */}
+            {/* VIDÉO SYNTHWAVE AVEC GESTION MOBILE */}
             <video 
+                ref={setVideoRef}
                 autoPlay 
                 loop 
                 muted 
@@ -218,6 +258,9 @@ const Home = () => {
                     console.error('❌ Erreur vidéo:', e);
                     console.error('❌ Erreur détaillée:', e.target.error);
                     console.error('❌ Source actuelle:', e.target.currentSrc);
+                    if (isMobile) {
+                        console.log('📱 Vidéo bloquée sur mobile - sera démarrée au premier touch');
+                    }
                 }}
                 onLoadedMetadata={(e) => {
                     console.log('🎬 Métadonnées chargées');
@@ -234,6 +277,13 @@ const Home = () => {
             
             {/* Overlay sombre pour améliorer le contraste texte/vidéo */}
             <div className="video-overlay"></div>
+            
+            {/* Indicateur mobile pour démarrer la vidéo */}
+            {isMobile && showMobileHint && (
+                <div className="mobile-video-hint">
+                    <span>Touchez l'écran pour démarrer la vidéo</span>
+                </div>
+            )}
             
             {/* Effet CRT et particules */}
             <div className="crt-overlay"></div>
