@@ -53,8 +53,8 @@ const Home = () => {
         const fingerprint = [
             navigator.userAgent,
             navigator.language,
-            screen.width + 'x' + screen.height,
-            screen.colorDepth,
+            window.screen.width + 'x' + window.screen.height,
+            window.screen.colorDepth,
             new Date().getTimezoneOffset(),
             navigator.platform,
             navigator.cookieEnabled,
@@ -203,8 +203,7 @@ const Home = () => {
                     opacity: 1
                 }}
                 onLoadStart={() => {
-                    const format = isMobile ? 'MP4 (Mobile)' : 'WebM (Desktop)';
-                    console.log(`🎬 Vidéo: Début du chargement - Format: ${format}`);
+                    console.log('🎬 Vidéo: Début du chargement - Synthwave-Background.mp4 (12MB)');
                 }}
                 onCanPlay={() => {
                     console.log('🎬 Vidéo: Prête à jouer');
@@ -229,12 +228,8 @@ const Home = () => {
                     console.log('🎬 Vidéo forcée visible');
                 }}
             >
-                {/* WebM pour desktop (plus léger), MP4 pour mobile */}
-                {!isMobile ? (
-                    <source src="/img/synthwave-background.webm" type="video/webm" />
-                ) : (
-                    <source src="/img/synthwave-background.mp4" type="video/mp4" />
-                )}
+                {/* Nouvelle vidéo Synthwave-Background.mp4 pour tous les appareils */}
+                <source src="/img/Synthwave-Background.mp4" type="video/mp4" />
             </video>
             
             {/* Overlay sombre pour améliorer le contraste texte/vidéo */}
