@@ -243,7 +243,8 @@ const Home = () => {
                     opacity: 1
                 }}
                 onLoadStart={() => {
-                    console.log('🎬 Vidéo: Début du chargement - Synthwave-Background.mp4 (12MB)');
+                    const format = isMobile ? 'Synthwave-Background.mp4 (Mobile - 12MB)' : 'synthwave-background.webm prioritaire (Desktop - 18MB)';
+                    console.log(`🎬 Vidéo: Début du chargement - ${format}`);
                 }}
                 onCanPlay={() => {
                     console.log('🎬 Vidéo: Prête à jouer');
@@ -271,8 +272,15 @@ const Home = () => {
                     console.log('🎬 Vidéo forcée visible');
                 }}
             >
-                {/* Nouvelle vidéo Synthwave-Background.mp4 pour tous les appareils */}
-                <source src="/img/Synthwave-Background.mp4" type="video/mp4" />
+                {/* WebM pour desktop avec fallback, MP4 optimisé pour mobile */}
+                {!isMobile ? (
+                    <>
+                        <source src="/img/synthwave-background.webm" type="video/webm" />
+                        <source src="/img/Synthwave-Background.mp4" type="video/mp4" />
+                    </>
+                ) : (
+                    <source src="/img/Synthwave-Background.mp4" type="video/mp4" />
+                )}
             </video>
             
             {/* Overlay sombre pour améliorer le contraste texte/vidéo */}
