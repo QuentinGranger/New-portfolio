@@ -1,0 +1,366 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.control-deck.arcade-controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: block;
+  background: #2b2d28;
+  padding: 12px 25px 15px;
+  border: 1px solid #535947;
+  border-radius: 12px 12px 18px 18px;
+  box-shadow:
+    0 -8px 25px #05090570,
+    inset 0 2px #73786330;
+  isolation: isolate;
+}
+.control-deck.arcade-controls:before {
+  display: none;
+}
+.controls-toggle {
+  display: block;
+  margin: 0 auto 7px;
+  padding: 5px 14px;
+  border: 0;
+  background: transparent;
+  color: #bec9a9;
+  font: 8px var(--pixel);
+  min-height: 30px;
+}
+.controls-toggle:hover {
+  color: var(--green);
+}
+.controls-panel {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 25px;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+.arcade-controls .controls-panel[hidden] {
+  display: none;
+}
+.controls-readout {
+  min-width: 0;
+}
+.controls-readout .eyebrow {
+  font-size: 8px;
+}
+.controls-readout output {
+  display: block;
+  color: var(--green);
+  font: 13px/1.7 var(--pixel);
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.controls-readout small {
+  display: block;
+  color: #c3ccb2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.controls-instruction {
+  display: block;
+  color: #9fac8d;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 7px;
+  max-width: 380px;
+}
+.arcade-controls .arcade-control {
+  background: none;
+  border: 0;
+  padding: 4px;
+  min-width: 66px;
+}
+.arcade-controls .arcade-control > span {
+  width: 52px;
+  height: 52px;
+}
+.arcade-controls .arcade-control small {
+  font-size: 8px;
+  line-height: 1.5;
+}
+.arcade-controls .arcade-control:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.arcade-controls .arcade-control:disabled > span {
+  transform: none;
+}
+.controls-collapsed .controls-toggle {
+  margin: 0 auto;
+}
+.collapsed-selection {
+  display: block;
+  text-align: center;
+  font: 8px/1.7 var(--pixel);
+  color: #9dac87;
+  margin-top: 3px;
+}
+.control-deck.arcade-controls.controls-collapsed {
+  padding: 6px 12px 9px;
+}
+.joystick-control {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.joystick-gate {
+  position: absolute;
+  inset: 22px;
+  border: 2px solid #697258;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #12170f 0 21%,
+    #242c1b 22% 31%,
+    #10170d 32%
+  );
+  box-shadow:
+    inset 0 3px 6px #000c,
+    0 3px 0 #11170b;
+  pointer-events: none;
+}
+.joystick-direction {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0;
+  font: 20px var(--pixel);
+  color: #b9c99c;
+  touch-action: none;
+  position: relative;
+  z-index: 1;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+.joystick-direction:hover,
+.joystick-direction.is-held {
+  color: var(--green);
+  background: #d8fa6a14;
+  border-color: #7c985444;
+}
+.joystick-direction:active {
+  background: #d8fa6a24;
+}
+.direction-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.direction-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+.direction-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.direction-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.joystick-lever {
+  grid-column: 2;
+  grid-row: 2;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  z-index: 2;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+  transform: translate(var(--joy-x, 0px), var(--joy-y, 0px));
+  transition: transform 100ms ease-out;
+}
+.joystick-lever:active {
+  cursor: grabbing;
+  transition: none;
+}
+.joystick-shaft {
+  position: absolute;
+  top: 18px;
+  left: 17px;
+  width: 10px;
+  height: 33px;
+  background: #8f9980;
+  box-shadow: inset -4px 0 #4a5440;
+  transform: rotate(-12deg);
+  transform-origin: bottom;
+  border-radius: 2px;
+}
+.joystick-ball {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow:
+    inset -6px -7px #8da734,
+    inset 4px 4px #efffc2,
+    0 3px 6px #0007;
+}
+.joystick-lever:hover .joystick-ball {
+  box-shadow:
+    inset -6px -7px #8da734,
+    inset 4px 4px #efffc2,
+    0 0 17px #d8fa6a35;
+}
+.joystick-lever:disabled,
+.joystick-direction:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.controller-selected .project-image {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+  border-color: var(--green);
+}
+.controller-selected .project-index {
+  background: var(--green);
+  color: var(--ink);
+}
+.controller-selected .project-caption h2 {
+  color: var(--green);
+}
+.controller-selected .project-open {
+  box-shadow: 0 0 15px #d8fa6a22;
+}
+@media (max-width: 900px) {
+  .controls-panel {
+    gap: 16px;
+  }
+  .controls-readout output {
+    font-size: 10px;
+  }
+  .controls-instruction {
+    font-size: 9px;
+  }
+  .arcade-controls .arcade-control {
+    min-width: 50px;
+  }
+  .arcade-controls .arcade-control > span {
+    width: 46px;
+    height: 46px;
+  }
+  .arcade-controls .deck-buttons {
+    gap: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .control-deck.arcade-controls {
+    padding: 4px 9px 9px;
+    bottom: 0;
+    border-radius: 10px 10px 13px 13px;
+  }
+  .controls-toggle {
+    font-size: 6px;
+    min-height: 28px;
+    margin-bottom: 2px;
+    padding: 4px 10px;
+  }
+  .controls-panel {
+    grid-template-columns: 132px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0 10px;
+  }
+  .joystick-control {
+    grid-column: 1;
+    grid-row: 1/3;
+  }
+  .controls-readout {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .controls-readout .eyebrow {
+    font-size: 6px;
+    letter-spacing: 0;
+    line-height: 1.8;
+  }
+  .controls-readout output {
+    font-size: 7px;
+    line-height: 1.7;
+    margin: 4px 0;
+  }
+  .controls-readout small {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+  .controls-instruction {
+    display: none;
+  }
+  .arcade-controls .deck-buttons {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .arcade-controls .arcade-control {
+    padding: 2px;
+    min-width: 43px;
+    gap: 4px;
+  }
+  .arcade-controls .arcade-control > span {
+    width: 40px;
+    height: 40px;
+  }
+  .arcade-controls .arcade-control small {
+    font-size: 6px;
+  }
+  .collapsed-selection {
+    font-size: 6px;
+  }
+  .control-deck.arcade-controls.controls-collapsed {
+    padding: 3px 9px 6px;
+  }
+}
+.project-dialog .control-deck.modal-controls {
+  border-radius: 0;
+  border-width: 1px 0 0;
+  box-shadow: 0 -8px 20px #05090580;
+  padding: 7px 18px 9px;
+}
+.project-dialog .modal-controls .controls-toggle {
+  min-height: 24px;
+  margin-bottom: 0;
+}
+.project-dialog .modal-controls .controls-instruction {
+  display: none;
+}
+.project-dialog .modal-controls .controls-panel {
+  gap: 17px;
+}
+@media (max-width: 600px) {
+  .project-dialog .control-deck.modal-controls {
+    padding: 3px 9px 6px;
+  }
+  .project-dialog .modal-controls .controls-panel {
+    gap: 0 10px;
+  }
+}

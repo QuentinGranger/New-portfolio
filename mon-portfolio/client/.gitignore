@@ -22,3 +22,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .vercel
+
+# Unused local media exports; active portfolio assets belong in Git.
+/public/img/Synthwave-Background.mp4
+/public/img/console/
