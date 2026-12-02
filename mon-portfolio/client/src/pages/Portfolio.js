@@ -8,6 +8,7 @@ import {
 import { useArcade } from "../shared/ArcadeContext";
 import { useGridMotion } from "../shared/Motion";
 import { ControlDeck, usePageControls } from "../shared/ArcadeControls";
+import ProjectLinks from "../shared/ProjectLinks";
 import ProjectMedia from "../shared/ProjectMedia";
 import { projectPath } from "../seo/metadata";
 export default function Portfolio() {
@@ -267,22 +268,7 @@ export default function Portfolio() {
                   )}
                 </div>
                 <div className="project-links">
-                  <Link
-                    className="button-outline"
-                    to={projectPath(displayedProject)}
-                  >
-                    FICHE DU PROJET ↗
-                  </Link>
-                  {displayedProject.sourceUrl && (
-                    <a
-                      className="button-primary"
-                      href={displayedProject.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      VOIR LE CODE ↗
-                    </a>
-                  )}
+                  <ProjectLinks project={displayedProject} showDetailLink />
                   <a
                     className="button-outline"
                     href={displayedProject.video || displayedProject.image}

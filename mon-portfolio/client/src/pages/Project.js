@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { projects, projectFilters } from "../data/projects";
 import { projectPath } from "../seo/metadata";
 import { usePageControls } from "../shared/ArcadeControls";
+import ProjectLinks from "../shared/ProjectLinks";
 import ProjectMedia from "../shared/ProjectMedia";
 import NotFound from "./NotFound";
 
@@ -61,16 +62,7 @@ export default function Project() {
           <p className="project-tools">{project.tools.join(" · ")}</p>
         )}
         <div className="inline-actions">
-          {project.sourceUrl && (
-            <a
-              className="button-primary"
-              href={project.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              VOIR LE CODE ↗
-            </a>
-          )}
+          <ProjectLinks project={project} />
           <a
             className="button-outline"
             href={project.video || project.image}

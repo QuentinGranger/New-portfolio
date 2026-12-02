@@ -16,7 +16,9 @@ export const projects = [
     categories: ["dev"],
     type: "E-COMMERCE",
     description:
-      "Boutique de cartes Pokémon et JCC : catalogue, panier, comptes clients et administration. Une expérience de collection construite avec Next.js, PostgreSQL et Prisma.",
+      "Une boutique en ligne dédiée aux cartes Pokémon et autres jeux de cartes à collectionner. J’ai développé le catalogue et le parcours de commande, du panier au suivi des commandes côté administration.",
+    liveUrl: "https://lesterresdecaldera.fr/",
+    liveLabel: "Visiter la boutique",
     sourceUrl: "https://github.com/QuentinGranger/Caldera",
     tools: ["Next.js", "TypeScript", "Prisma"],
   },
