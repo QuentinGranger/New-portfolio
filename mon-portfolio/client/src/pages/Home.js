@@ -18,7 +18,7 @@ export default function Home() {
         return;
       event.preventDefault();
       play("select");
-      navigate("/menu");
+      navigate("/portfolio");
     };
     window.addEventListener("keydown", start);
     return () => window.removeEventListener("keydown", start);
@@ -48,14 +48,12 @@ export default function Home() {
             <br />
             Bienvenue dans mon terrain de jeu créatif.
           </p>
-          <Link to="/menu" className="start-cta" onClick={() => play("select")}>
+          <Link to="/portfolio" className="start-cta" onClick={() => play("select")}>
             <span className="play-triangle" aria-hidden="true">
               ▶
             </span>
-            <span>
-              PRESS START<small>EXPLORER MON UNIVERS</small>
-            </span>
-            <kbd>↵</kbd>
+            <span>Voir mes projets</span>
+            <kbd aria-hidden="true">↵</kbd>
           </Link>
           <a
             className="cv-link"

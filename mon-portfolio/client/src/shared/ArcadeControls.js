@@ -68,7 +68,7 @@ export function ControlsProvider({ children }) {
     if (handler.current?.current.current.confirm)
       return handler.current.current.current.confirm();
     navigate(
-      pathname === "/" ? "/menu" : pathname === "/about" ? "/contact" : "/",
+      pathname === "/" ? "/portfolio" : pathname === "/about" ? "/contact" : "/",
     );
   }, [navigate, pathname, play]);
   const back = useCallback(() => {
@@ -83,7 +83,7 @@ export function ControlsProvider({ children }) {
     hint: "← → pages · ↑ ↓ défiler",
     confirmLabel:
       pathname === "/"
-        ? "COMMENCER"
+        ? "PROJETS"
         : pathname === "/about"
           ? "CONTACT"
           : "ACCUEIL",
